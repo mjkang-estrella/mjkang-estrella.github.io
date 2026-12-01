@@ -558,7 +558,8 @@
           "https://reader.mj-kang.com/api/config"
         ]
       },
-      "screenshot": "images/projects/reader-screenshot.jpg"
+      "screenshot": "images/projects/reader-screenshot.jpg",
+      "screenshotAlt": "Daily Digest with a date selected in the calendar and the corresponding newsletter summary beside it."
     },
     {
       "id": "resume-os",

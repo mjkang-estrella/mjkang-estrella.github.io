@@ -48,6 +48,7 @@ const PROJECT_KEYS = new Set([
     "status",
     "image",
     "screenshot",
+    "screenshotAlt",
     "embed",
     "embedUrl",
     "embedLabel",
@@ -128,6 +129,10 @@ const validatePortfolio = (data) => {
 
         if (project.screenshot !== undefined && !isText(project.screenshot)) {
             fail("screenshot must be a non-empty local JPEG path");
+        }
+        if (project.screenshotAlt !== undefined &&
+            (!isText(project.screenshotAlt) || !isText(project.screenshot))) {
+            fail("screenshotAlt must be non-empty text and requires a screenshot");
         }
 
         if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(project.id || "")) {
@@ -501,7 +506,7 @@ const renderProjectDetail = (project) => {
                 `                <img`,
                 `                    class="project-detail__image project-detail__image--detail project-detail__image--screenshot"`,
                 `                    src="${escapeHtml(project.screenshot)}"`,
-                `                    alt="Screenshot of ${title}"`,
+                `                    alt="${escapeHtml(project.screenshotAlt || `Screenshot of ${project.title}`)}"`,
                 `                    width="${screenshot.width}"`,
                 `                    height="${screenshot.height}"`,
                 `                    decoding="async"`,

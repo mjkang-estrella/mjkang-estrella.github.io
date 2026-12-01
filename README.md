@@ -95,6 +95,7 @@ later would break embeds the same way.
 
 Set `screenshot` to a local JPEG capture of the actual homepage or public demo
 to show it inside the popup. Screenshots fit without cropping.
+Use `screenshotAlt` to describe what the screenshot shows.
 The grid uses grayscale `image` artwork at rest, then smoothly reveals its
 original colors with a gentle zoom on hover or keyboard focus. Reduced motion
 disables the transition and zoom.
