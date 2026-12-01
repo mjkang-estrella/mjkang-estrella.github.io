@@ -386,7 +386,10 @@ test.describe("project detail", () => {
         test(`Reader shows the Daily Digest preview and launches the external app at ${width}px`, async ({ page, context }) => {
             const readerUrl = "https://reader.mj-kang.com/";
             const screenshotPath = "images/projects/reader-screenshot.jpg";
-            const { promise: screenshotReady, resolve: releaseScreenshot } = Promise.withResolvers();
+            let releaseScreenshot = () => {};
+            const screenshotReady = new Promise((resolve) => {
+                releaseScreenshot = () => resolve(undefined);
+            });
             await page.setViewportSize({ width, height: 844 });
             await context.route(readerUrl, (route) => route.fulfill({ body: "Reader" }));
             await page.route(`**/${screenshotPath}`, async (route) => {
@@ -401,7 +404,10 @@ test.describe("project detail", () => {
             const screenshot = dialog.getByRole("img", { name: /Daily Digest.*calendar/ });
             await expect(screenshot).toHaveAttribute("src", screenshotPath);
             await expect(screenshot).toHaveCSS("opacity", "0");
-            releaseScreenshot(undefined);
+            const artwork = dialog.locator("img.project-detail__image--flat");
+            await expect(artwork).toBeVisible();
+            await expect(artwork).not.toHaveJSProperty("naturalWidth", 0);
+            releaseScreenshot();
             await expect(screenshot).toHaveCSS("opacity", "1");
             await expect(dialog.locator("[data-embed-src], [data-project-detail-try], iframe")).toHaveCount(0);
 

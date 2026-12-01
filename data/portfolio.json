@@ -541,13 +541,13 @@
       "detail": {
         "pitch": "A personal reading app that brings RSS feeds, emailed newsletters, saved web pages, YouTube videos, and books into one library, with a daily digest and an inspector that summarizes the open article.",
         "features": [
-          "The Daily Digest groups feed articles by date, with a calendar for browsing past editions.",
+          "The Daily Digest groups feed articles and newsletters by date, with a calendar for browsing past editions.",
           "Feeds sync hourly through Convex; newsletters arrive at a dedicated email address; any article URL can be pasted in.",
           "Separate views for saved articles, a library of clipped pages, YouTube videos, and books split into sections with reading progress.",
           "An inspector pane summarizes the open article, alongside highlights and a link to the original."
         ],
         "tryThis": [
-          "Open Daily Digest from the calendar icon and choose a date.",
+          "Choose Today (the calendar icon), then pick a date in the Daily Digest.",
           "Open All Articles and select an item from a feed or newsletter."
         ],
         "stack": [

@@ -599,7 +599,9 @@ def test_llms_txt() -> None:
     assert "[Caption With Intent](https://cwi.mj-kang.com/)" in llms_text
     projects = json.loads(PORTFOLIO_JSON.read_text(encoding="utf-8"))["projects"]
     reader = next(project for project in projects if project["id"] == "reader")
-    assert f"[Reader]({reader['href']}): {reader['description']}" in llms_text
+    description = reader["description"].removesuffix(".")
+    summary = description[0].lower() + description[1:]
+    assert f"- [Reader]({reader['href']}): {summary}" in llms_text.splitlines()
     assert "https://mj-kang.com/retirement-calculator/" in llms_text
     assert "https://mj-kang.com/jagyeokru/" in llms_text
 

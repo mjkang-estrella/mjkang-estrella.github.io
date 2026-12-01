@@ -29,7 +29,7 @@ These details are published in the History section of the [portfolio](https://mj
 - [Precortex](https://www.pre-cortex.com/): personal task manager with agentic workflows
 - [Agent Newsletter](https://github.com/mjkang-estrella/agent-newsletter): AI agent newsletter for discovering new tools
 - [Folio](https://folio-subscription-manager.vercel.app/): subscription management agent connecting costs, usage evidence, and renewal decisions; automated merchant changes are controlled demos
-- [Reader](https://reader.mj-kang.com/): Daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books.
+- [Reader](https://reader.mj-kang.com/): daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books
 - [Resume OS](https://resume-os.com/): interactive resume platform
 - [Conditioned](https://ardent-footer-45845870.figma.site/): AI-based CrossFit performance analyzer
 - [Reflect (iOS)](https://testflight.apple.com/join/2ctpxzhd): voice journaling application
