@@ -121,6 +121,16 @@
             .querySelector("[data-project-detail-pitch]")
             ?.setAttribute("id", "project-detail-pitch");
         detailBody.replaceChildren(fragment);
+
+        const screenshot = part(".project-detail__image--screenshot");
+        if (screenshot) {
+            const showScreenshot = () => screenshot.classList.add("is-loaded");
+            if (screenshot.complete && screenshot.naturalWidth > 0) {
+                showScreenshot();
+            } else {
+                screenshot.addEventListener("load", showScreenshot, { once: true });
+            }
+        }
     };
 
     const openDetail = (id, { push = false, animate = true } = {}) => {
