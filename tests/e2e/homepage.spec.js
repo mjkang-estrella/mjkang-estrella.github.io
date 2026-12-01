@@ -382,28 +382,41 @@ test.describe("project detail", () => {
         await expect(cta).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    test("Reader shows the Daily Digest preview and launches the external app", async ({ page, context }) => {
-        const readerUrl = "https://reader.mj-kang.com/";
-        await context.route(readerUrl, (route) => route.fulfill({ body: "Reader" }));
-        await page.goto("/#work/reader");
-        const dialog = dialogOf(page);
-        await expect(dialog).toBeVisible();
-        const screenshot = dialog.getByRole("img", { name: /Daily Digest.*calendar/ });
-        await expect(screenshot).toHaveAttribute("src", "images/projects/reader-screenshot.jpg");
-        await expect.poll(() => screenshot.evaluate(
-            (image) => image instanceof HTMLImageElement && image.naturalWidth > 0
-        )).toBe(true);
-        await expect(dialog.locator("[data-embed-src], [data-project-detail-try], iframe")).toHaveCount(0);
+    for (const width of [1280, 390]) {
+        test(`Reader shows the Daily Digest preview and launches the external app at ${width}px`, async ({ page, context }) => {
+            const readerUrl = "https://reader.mj-kang.com/";
+            const screenshotPath = "images/projects/reader-screenshot.jpg";
+            const { promise: screenshotReady, resolve: releaseScreenshot } = Promise.withResolvers();
+            await page.setViewportSize({ width, height: 844 });
+            await context.route(readerUrl, (route) => route.fulfill({ body: "Reader" }));
+            await page.route(`**/${screenshotPath}`, async (route) => {
+                await screenshotReady;
+                await route.continue();
+            });
 
-        const launch = dialog.locator(".project-detail__cta");
-        await expect(launch).toHaveAttribute("href", readerUrl);
-        await expect(launch).toHaveAttribute("rel", "noopener noreferrer");
-        const popupPromise = page.waitForEvent("popup");
-        await launch.click();
-        const popup = await popupPromise;
-        await expect(popup).toHaveURL(readerUrl);
-        await expect(dialog).toBeVisible();
-    });
+            await page.goto("/#work/reader", { waitUntil: "domcontentloaded" });
+            const dialog = dialogOf(page);
+            await expect(dialog).toBeVisible();
+            await expect(dialog.getByText("reader.mj-kang.com", { exact: true })).toBeVisible();
+            const screenshot = dialog.getByRole("img", { name: /Daily Digest.*calendar/ });
+            await expect(screenshot).toHaveAttribute("src", screenshotPath);
+            await expect(screenshot).toHaveCSS("opacity", "0");
+            releaseScreenshot(undefined);
+            await expect(screenshot).toHaveCSS("opacity", "1");
+            await expect(dialog.locator("[data-embed-src], [data-project-detail-try], iframe")).toHaveCount(0);
+
+            const launch = dialog.getByRole("link", { name: "Open Reader", exact: true });
+            await expect(dialog.locator(`a[href="${readerUrl}"]`)).toHaveCount(1);
+            await expect(launch).toHaveAccessibleDescription("Opens in a new tab.");
+            await expect(launch).toHaveAttribute("href", readerUrl);
+            await expect(launch).toHaveAttribute("rel", "noopener noreferrer");
+            const popupPromise = page.waitForEvent("popup");
+            await launch.click();
+            const popup = await popupPromise;
+            await expect(popup).toHaveURL(readerUrl);
+            await expect(dialog).toBeVisible();
+        });
+    }
 
     test("a #work/ deep link opens on load and closing leaves a clean URL", async ({ page }) => {
         const errors = trackErrors(page);
