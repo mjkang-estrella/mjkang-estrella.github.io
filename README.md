@@ -64,54 +64,71 @@ lists in the same split.
 
 ## Project popups
 
-Clicking a Selected Works or Playground card opens a popup that explains the project before
-sending the visitor to it. Cards stay real links: Cmd/Ctrl/Shift/middle-click,
-visitors without JavaScript, and agents reading the markup all go straight to
-the project. Each popup has its own URL, `/#work/<id>`, and Back closes it.
+Clicking a Selected Works or Playground card opens a popup about the project.
+Cards are still real links. Cmd-click, Ctrl-click, Shift-click, and
+middle-click open the project directly, and the links also work without
+JavaScript and for agents reading the markup. Each popup has its own URL,
+`/#work/<id>`, and Back closes it.
+
+The popup has a header with the title and the card's `description`. Below it,
+the left column shows the screenshot, the "Built with" list, and the buttons.
+The right column shows the write-up.
 
 A project gets a popup when its entry in `data/portfolio.json` has a `detail`
-object:
+object with these fields:
 
-- `pitch` (required): one or two sentences on what it is and who it is for.
-- `problem`: shown as "Why it exists".
-- `features`: 2–5 items, shown as "What it does".
-- `tryThis`: 1–4 steps a visitor can do in the live app, logged out.
-  `tryThisHeading` renames the section (e.g. "Where to look" for a repo).
+- `pitch` (required): one to three short sentences on what the project is
+  and who it is for. It is shown as "Solution" when there is a `problem` and as
+  "Overview" when there isn't.
+- `problem`: shown as "Problem". Describe only the problem. The fix belongs in
+  `pitch`.
+- `features`: 2 to 5 items, shown as "Details".
+- `tryThis`: 1 to 4 steps a visitor can do in the live app while logged out,
+  shown as "How to try it". `tryThisHeading` renames the section, for example
+  to "Where to look" for a repository.
 - `stack`: shown as "Built with".
 - `links`: extra `{ "label", "href" }` links next to the main button. GitHub
-  links render as icons with accessible names.
-- `sources` (required, never rendered): where each claim came from. Don't add
+  links render as an icon button with an accessible name.
+- `sources` (required, never shown): where each claim came from. Don't add
   metrics, motives or stack details that no source states.
 
-Every project also needs an `id` (a kebab-case slug, used in the URL) and
-`embed`. With `embed: true` the popup offers "Try it here", which loads the
-live app (`embedUrl`, defaulting to `href`) in an iframe on tablets and
-desktops; phones get "Open full site" instead. Set it only after loading the
-app in an iframe while logged out: it must render, and the `tryThis` steps must
-work without an account or third-party cookies. Browsers can't report a
-refused frame, so the build rejects `embed: true` for hosts known to refuse
-(GitHub, TestFlight). A `frame-src`/`frame-ancestors` CSP added at the CDN
-later would break embeds the same way.
+Stack entries matched by a rule in `scripts/stack-icons.mjs` show a logo from
+`images/stack-icons.svg`. Other entries show only their name. To add a logo,
+add a rule to that script, run `node scripts/stack-icons.mjs`, and then run
+`npm run build`.
 
-Set `screenshot` to a local JPEG capture of the actual homepage or public demo
-to show it inside the popup. Screenshots fit without cropping.
-The grid uses grayscale `image` artwork at rest, then smoothly reveals its
-original colors with a gentle zoom on hover or keyboard focus. Reduced motion
-disables the transition and zoom.
-Without a screenshot the popup shows the `image` artwork instead.
+Every project also needs `embed` and an `id`, which is the kebab-case slug
+used in the URL. With `embed: true`, tablets and desktops get a "Try it here"
+button. It loads `embedUrl` in an iframe that fills the popup below the header.
+If `embedUrl` is unset, it loads `href`. Phones don't get the button and use
+the main button instead, which opens the project directly.
 
-Each `image` is an isometric illustration at `images/projects/<id>-iso.jpg`,
-drawn from code: one scene per project in `scripts/thumbnails/scenes.mjs`. After
-adding or editing a scene, run `npm run build:thumbnails` (or pass project ids
-to redraw only those), then `npm run build`.
+Set `embed: true` only after you load the app in an iframe while logged out.
+It must render, and the `tryThis` steps must work without an account or
+third-party cookies. Browsers can't report a refused frame, so the build
+rejects `embed: true` for hosts known to refuse, such as GitHub and
+TestFlight. A `frame-src` or `frame-ancestors` CSP added at the CDN later
+would break embeds the same way.
+
+Set `screenshot` to a local JPEG of the real homepage or public demo to show it
+in the popup. Screenshots fit without cropping. Without a screenshot the popup
+shows the `image` artwork instead. On the grid, the artwork is grayscale until
+hover or keyboard focus, which brings back its colors and zooms it in a
+little. Reduced motion turns off the transition and the zoom.
+
+Each `image` is an isometric illustration at `images/projects/<id>-iso.jpg`.
+The illustrations are drawn from code, with one scene per project in
+`scripts/thumbnails/scenes.mjs`. After adding or editing a scene, run
+`npm run build:thumbnails`, then `npm run build`. To redraw only some scenes,
+pass their project ids to the first command.
 
 For a recorded demo, use `embed: true`, `embedType: "video"`, and an embeddable
-player URL in `embedUrl`. The popup
-loads the video player immediately and removes it on close. The player and
-project explanation stay visible on phones. Keep `href` pointing to the project
-itself; the player toolbar includes an "Open video" fallback link.
+player URL in `embedUrl`. The popup loads the player as soon as it opens,
+places it where the screenshot would be, and removes it on close. On phones the
+player and the write-up both stay visible. Keep `href` pointing to the project
+itself. The player's toolbar has an "Open video" link as a fallback.
 
-`npm run build` validates all of this and lists every problem at once.
+`npm run build` checks the popup fields and lists every problem at once.
 
 ## Shared styles
 

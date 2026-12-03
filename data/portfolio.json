@@ -62,7 +62,7 @@
     {
       "id": "akashic-computer",
       "title": "Akashic Computer",
-      "description": "An open-weight model atlas for comparing families, artifacts, runtimes, benchmarks, and hardware fit.",
+      "description": "A catalog of open-weight models with their sizes, quantized files, runtimes, benchmarks, and memory estimates.",
       "href": "https://akashic.computer/",
       "cta": "Launch",
       "kind": "product",
@@ -71,19 +71,19 @@
       "image": "images/projects/akashic-computer-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "An atlas of open-weight models that follows the path from family to release, size, variant, and quantized artifact, with memory estimates, runtime support, and creator-reported benchmarks. It shows evidence without naming a best model.",
-        "problem": "People curious about running open-weight models locally often do not yet understand model families, parameter sizes, variants, quantization formats, runtimes, or hardware requirements. Akashic organizes the ecosystem into a legible hierarchy so a newcomer can see what exists and what is runnable, while experienced users can scan and compare the same detail quickly.",
+        "pitch": "Akashic groups models by family, release, size, variant, and quantized file. Memory estimates help newcomers see what may fit, and experienced users can quickly compare runtimes and creator-reported benchmarks. It never picks a best model.",
+        "problem": "People who want to run open-weight models locally often don't know how model families, parameter sizes, variants, quantization formats, runtimes, and hardware limits fit together.",
         "features": [
-          "Filters releases by category, capability, company, parameter range, variant, quantization, and provider.",
-          "Model pages list original and quantized artifacts per variant, with weight and KV-cache memory estimates and supported runtimes such as vLLM and SGLang.",
-          "A memory budget (16–384 GB presets or a custom value) marks which model sizes have an artifact estimated to fit, and states that runtime fit is unverified.",
-          "Benchmark leaderboards show creator-reported scores, each linked to its source report and labeled as not normalized retests.",
-          "A material-changes feed records new artifacts, license changes, and official recipe updates; short docs explain quantization, MoE, and memory."
+          "Filters cover category, capability, company, parameter range, variant, quantization, and provider.",
+          "Each model page lists the original and quantized files for every variant, with memory estimates for weights and KV cache, and supported runtimes such as vLLM and SGLang.",
+          "A memory budget, set from presets between 16 GB and 384 GB or a custom value, marks which model sizes have a file estimated to fit. Akashic says runtime fit is not verified.",
+          "Benchmark leaderboards show the scores each model's creator reported. Every score links to its source report and is labeled as the creator's number, not a normalized retest.",
+          "A feed of material changes records new files, license changes, and official recipe updates. Short docs explain quantization, mixture-of-experts models, and memory."
         ],
         "tryThis": [
-          "Open the memory menu (icon at top right), choose 24 GB, and read how many model sizes have an artifact estimated to fit.",
-          "Open Model, pick any release, and compare its artifacts' memory estimates against that budget.",
-          "Open Benchmark to scan creator-reported leaderboards such as GPQA Diamond, each linked to its source report."
+          "Open the memory menu with the icon at the top right, choose 24 GB, and see how many model sizes have a file estimated to fit.",
+          "Open Model, pick any release, and compare the memory estimates of its files against that budget.",
+          "Open Benchmark to scan creator-reported leaderboards such as GPQA Diamond. Each score links to its source report."
         ],
         "stack": [
           "Next.js (App Router)",
@@ -112,7 +112,7 @@
     {
       "id": "personal-ai-lab",
       "title": "Personal AI Lab",
-      "description": "Operating local AI infrastructure for large open-weight models, long-running proof agents, and web search.",
+      "description": "Home servers that run open-weight models too large for a laptop, plus long-running proof agents and a web-search agent.",
       "href": "https://blog.mj-kang.com/my-ai-homelab/",
       "cta": "Read",
       "kind": "case study",
@@ -121,20 +121,20 @@
       "image": "images/projects/personal-ai-lab-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A home AI lab running models beyond a 48 GB laptop’s capacity. Inference, services, and storage run separately so model servers can restart independently, supporting a proof-agent harness and a web-search agent.",
-        "problem": "A MacBook Pro with 48 GB of unified memory handles many useful models but becomes restrictive once checkpoints move beyond the 30B range. The lab exists to run larger open-weight models locally, with CUDA and serving tools such as vLLM, without cutting every experiment down to the smallest quantization that fits.",
+        "pitch": "This home AI lab runs models that don't fit on a 48 GB laptop. Inference, services, and storage are on separate machines, so one model server can restart without stopping the rest. It also hosts proof agents and a web-search agent.",
+        "problem": "A MacBook Pro with 48 GB of unified memory runs many useful models, but memory gets tight once checkpoints pass about 30B parameters. Larger models have to be cut down to the smallest quantization that fits.",
         "features": [
-          "Two NVIDIA DGX Sparks (at the time of writing) either split one large model across both GPUs or run an independent model server each.",
-          "A ZimaBoard runs applications, databases, monitoring, and remote access, so model servers can restart without taking down the rest of the lab.",
-          "A NAS stores checkpoints and experiment artifacts, while the Sparks serve active models from local NVMe.",
-          "Hosts long-running agent systems, including the Poincaré Lean proof harness and a web-search agent.",
-          "Argues that evaluations, routing decisions, and operating history, which the author calls Owned Intelligence, outlast any single checkpoint."
+          "At the time of writing, two NVIDIA DGX Sparks either split one large model across both GPUs or each run a separate model server, using CUDA and serving tools such as vLLM.",
+          "A ZimaBoard runs apps, databases, monitoring, and remote access, so the model servers can restart without taking the rest of the lab down.",
+          "A NAS stores checkpoints and experiment files. The Sparks serve the models in use from local NVMe drives.",
+          "The lab hosts long-running agent systems, including the Poincaré Lean proof system and a web-search agent.",
+          "The post calls evaluations, routing decisions, and operating history Owned Intelligence, and argues that they outlast any one checkpoint."
         ],
         "tryThisHeading": "Where to look",
         "tryThis": [
-          "“What I built” for how inference, services, and storage are split across machines.",
-          "“The model became more useful inside a system” for the Poincaré formalizer and search-agent examples.",
-          "“Why I Think Local AI Will Thrive” for the argument on cost, privacy, and replaceable open weights."
+          "\"What I built\" explains how inference, services, and storage are split across machines.",
+          "\"The model became more useful inside a system\" covers the Poincaré formalizer and the search agent.",
+          "\"Why I Think Local AI Will Thrive\" makes the case on cost, privacy, and replaceable open weights."
         ],
         "stack": [
           "NVIDIA DGX Spark",
@@ -159,7 +159,7 @@
     {
       "id": "poincare-lean",
       "title": "Poincaré Lean",
-      "description": "A long-running proof-agent system with isolated workers and independent Lean checks, working toward the Poincaré conjecture.",
+      "description": "A system that isolates proof agents and checks their Lean output independently as they work toward a formal proof of the Poincaré conjecture.",
       "href": "https://github.com/mjkang-estrella/poincare-lean",
       "cta": "View Repo",
       "kind": "research",
@@ -168,21 +168,21 @@
       "image": "images/projects/poincare-lean-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A long-running proof-agent harness that isolates workers, independently checks their Lean output, and preserves verified progress. Its workload is an ongoing Poincaré conjecture formalization, not a completed proof.",
-        "problem": "A formalization this large runs for weeks or months, so producing another proof attempt is not the hard part. The work needs a system that divides the proof into bounded tasks, keeps accepted work, rejects invalid results, and recovers from failed runs, with Lean elaboration as the final authority on every change.",
+        "pitch": "Poincaré Lean runs each proof worker in isolation, rechecks its Lean output independently, and keeps only verified progress. The current workload is an ongoing Poincaré conjecture formalization, not a finished proof.",
+        "problem": "A formalization this large runs for weeks or months, so one more proof attempt is not the hard part. The hard part is splitting the proof into bounded tasks, keeping accepted work, rejecting invalid results, and recovering from failed runs, with Lean elaboration as the final check on every change.",
         "features": [
-          "Codex chooses bounded proof Tasks, allocates isolated Git worktrees, reruns the Lean checks independently, and commits only verified progress.",
-          "Leanstral workers run through a bounded Pi job adapter with six scoped tools, inside a no-network, deny-by-default Bubblewrap sandbox.",
-          "Audit scripts reject sorry, admit, new axioms, and native_decide; the completion audit is expected to fail while the final theorem is absent.",
-          "Conditional end-to-end assembly routes make the remaining mathematical interfaces explicit instead of hiding them.",
-          "The long-running harness records durable evidence every three hours."
+          "Codex picks bounded proof tasks, gives each one an isolated Git worktree, reruns the Lean checks independently, and commits only verified progress.",
+          "Leanstral workers run through a Pi job adapter limited to six scoped tools, inside a Bubblewrap sandbox that has no network and denies everything by default.",
+          "Audit scripts reject sorry, admit, new axioms, and native_decide. The completion audit is expected to fail until the final theorem exists.",
+          "Conditional end-to-end assembly routes list the mathematical interfaces that are still open.",
+          "The long-running process records durable evidence every three hours."
         ],
         "tryThisHeading": "Where to look",
         "tryThis": [
-          "README.md, then HANDOFF.md and docs/PROJECT_MAP.md, for the current state and how the proof and support surfaces fit together.",
-          "Poincare/Statement.lean for the canonical target statement the project is working toward.",
-          "harness/README.md and harness/v2/SPEC.md for the proof-agent control plane.",
-          "CURRENT_STATUS.md for the latest generated audit snapshot; check its timestamp before relying on it."
+          "Read README.md, then HANDOFF.md and docs/PROJECT_MAP.md, for the current state and how the proof and its supporting files fit together.",
+          "Poincare/Statement.lean has the canonical target statement the project is working toward.",
+          "harness/README.md and harness/v2/SPEC.md describe the system that runs the proof agents.",
+          "CURRENT_STATUS.md has the latest generated audit snapshot. Check its timestamp before relying on it."
         ],
         "stack": [
           "Lean 4",
@@ -205,7 +205,7 @@
     {
       "id": "jobswitch",
       "title": "JobSwitch",
-      "description": "An agent for comparing benefits, preparing claims, and following up with HR when changing jobs.",
+      "description": "An agent that compares benefits, prepares claims, and follows up with HR when you change jobs.",
       "href": "https://jobswitch-sooty.vercel.app/",
       "cta": "Open JobSwitch",
       "kind": "hackathon",
@@ -216,19 +216,19 @@
       "embedType": "video",
       "embedUrl": "https://drive.google.com/file/d/1v3rAq66T40dje1TkuuASHaEHmZAyQG2n/preview",
       "detail": {
-        "pitch": "Built at the Personal Agent Hackathon on October 4, 2026, JobSwitch helps people compare employer benefits, prepare claims, and follow up with HR when changing jobs.",
-        "problem": "Changing jobs scatters benefits, deadlines, reimbursements, and HR follow-ups across documents and inboxes. JobSwitch turns that material into a plan tied to the person’s transition dates, prepares the next useful action, and leaves consequential choices with the person.",
+        "pitch": "JobSwitch turns benefits, deadlines, and HR follow-ups into one plan tied to your transition dates and prepares the next step. Consequential choices stay with you. It was built at the Personal Agent Hackathon on October 4, 2026.",
+        "problem": "Changing jobs scatters benefits, deadlines, reimbursements, and HR follow-ups across documents and inboxes.",
         "features": [
-          "Compares employer handbooks and builds a transition plan with exact source pages and explicit missing information.",
-          "Prepares reimbursement claims and HR replies for review; outgoing submissions and messages require approval of their exact contents.",
-          "Eight practice cases turn staged emails into tasks, timelines, and proactive reply drafts. Practice email stays inside JobSwitch.",
-          "Optional background HR checks continue for up to seven days. Claim approval and actual payment remain separate states.",
-          "Connected portal tasks use a browser agent with a reviewed plan, pausing for sign-in or anything outside the approved scope."
+          "JobSwitch compares employer handbooks and builds a transition plan that cites exact source pages and lists what information is missing.",
+          "Prepared reimbursement claims and HR replies wait for your review. JobSwitch submits or sends nothing until you approve the exact contents.",
+          "Eight practice cases turn staged emails into tasks, timelines, and draft replies. Practice email never leaves JobSwitch.",
+          "Optional background HR checks run for up to seven days. Claim approval and the actual payment are tracked as separate states.",
+          "A browser agent handles connected portal tasks under a plan you review. It pauses for sign-in or anything outside the approved scope."
         ],
         "tryThis": [
-          "Watch the hackathon demo here: fictional employers and simulated practice email show the follow-up workflow.",
-          "Open JobSwitch and choose “Explore the demo” to inspect the transition workspace and policy evidence.",
-          "Open “Review & decide” to see prepared work and the choices that still need your judgment."
+          "Watch the hackathon demo here. It uses fictional employers and simulated practice email to show the follow-up workflow.",
+          "Open JobSwitch and choose \"Explore the demo\" to look at the transition workspace and the policy evidence.",
+          "Open \"Review & decide\" to see prepared work and the choices that still need your judgment."
         ],
         "stack": [
           "Next.js",
@@ -259,7 +259,7 @@
     {
       "id": "soma",
       "title": "Soma",
-      "description": "A local-first health context and reporting system for private, evidence-grounded AI workflows.",
+      "description": "A local health-records workspace that gives an AI agent selected records, their sources, and what is still unknown.",
       "href": "https://mj-kang.com/soma-context/",
       "cta": "View demo report",
       "kind": "repository",
@@ -268,19 +268,19 @@
       "image": "images/projects/soma-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "SomaContext gives a personal AI agent selected health context (records, their sources, and what is still unknown) from a local SQLite workspace. It uses deterministic rules and local search, with no LLM, GPU, or API key required.",
+        "pitch": "SomaContext keeps health records in a local SQLite workspace. It uses deterministic rules and local search, so it needs no LLM, GPU, or API key.",
         "features": [
-          "Answers keep observed facts, research evidence, interpretation, and uncertainty in separate sections; every fact carries its source and date.",
-          "A local MCP server over stdio exposes six tools; the connected agent supplies any model reasoning.",
-          "Default outputs omit free-text notes, arbitrary values, and raw genome rows, and missing data is never treated as normal or safe.",
-          "One command, soma demo, runs a synthetic sleep-and-caffeine scenario and writes HTML and Markdown reports without touching personal data.",
-          "Scoped as a local developer prototype, not a medical device: it does not diagnose, change medications, or establish safety."
+          "Answers put observed facts, research evidence, interpretation, and uncertainty in separate sections. Every fact carries its source and date.",
+          "A local MCP server over stdio exposes six tools. The connected agent does any model reasoning.",
+          "Default outputs leave out free-text notes, arbitrary values, and raw genome rows. Missing data is never treated as normal or safe.",
+          "One command, soma demo, runs a synthetic sleep and caffeine scenario and writes HTML and Markdown reports without touching personal data.",
+          "SomaContext is a local prototype for developers, not a medical device. It does not diagnose, change medications, or establish that anything is safe."
         ],
         "tryThisHeading": "Where to look",
         "tryThis": [
-          "The synthetic demo report, which answers “At 17:30, can I drink coffee?” with sources and stated uncertainty.",
-          "examples/demo/mcp-request.json and mcp-response.json for the actual MCP exchange.",
-          "docs/implementation-status.md for what is implemented, partial, and planned."
+          "The synthetic demo report answers \"At 17:30, can I drink coffee?\" with sources and stated uncertainty.",
+          "examples/demo/mcp-request.json and mcp-response.json show the actual MCP exchange.",
+          "docs/implementation-status.md lists what is implemented, partial, and planned."
         ],
         "stack": [
           "Python 3.11+",
@@ -308,7 +308,7 @@
     {
       "id": "prism",
       "title": "Prism",
-      "description": "Turns product ideas into structured specifications for AI coding agents.",
+      "description": "Turns a product idea into a spec an AI coding agent can build from.",
       "href": "https://prism.mj-kang.com/",
       "cta": "Launch",
       "kind": "product",
@@ -317,16 +317,16 @@
       "image": "images/projects/prism-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "An AI-guided workspace that turns a rough product idea into a buildable spec: an interviewer asks the highest-risk open question each round until users, problem, scope, constraints, and acceptance criteria are concrete.",
+        "pitch": "Prism turns a rough product idea into a buildable spec. Each round, an AI interviewer asks the riskiest open question, until the users, problem, scope, constraints, and acceptance criteria are concrete.",
         "features": [
-          "Scores each session for readiness, document completeness, ambiguity, warnings, open questions, and implementation coverage.",
-          "Marks a spec Ready only when users, problem, scope, constraints, and observable acceptance criteria are documented, and shows the evidence check by check.",
-          "An AI interviewer asks one clarifying question per round, and the builder's answers feed the live specification.",
-          "A Market Research tab generates an evidence-backed report, and the finished spec exports as a handoff bundle."
+          "Prism scores each session on readiness, document completeness, ambiguity, warnings, open questions, and implementation coverage.",
+          "Prism marks a spec Ready only when the document covers users, problem, scope, constraints, and observable acceptance criteria. Each check shows its evidence.",
+          "Each answer to the interviewer updates the live spec.",
+          "A Market Research tab writes an evidence-backed report, and the finished spec exports as a handoff bundle."
         ],
         "tryThis": [
-          "Open “Example: Reading queue” and expand Readiness evidence to see the six checks behind its Ready status.",
-          "Open a session that is still in progress to read the interviewer's questions and answers round by round."
+          "Open \"Example: Reading queue\" and expand Readiness evidence to see the six checks behind its Ready status.",
+          "Open a session that is still in progress to read each interviewer question and the builder's answer, round by round."
         ],
         "sources": [
           "https://prism.mj-kang.com/"
@@ -337,7 +337,7 @@
     {
       "id": "caption-with-intent",
       "title": "Caption With Intent",
-      "description": "Caption timing and media editing prototype for intent-aware short-form video.",
+      "description": "A browser editor for captions that show the speaker, word timing, and tone in short videos.",
       "href": "https://cwi.mj-kang.com/",
       "cta": "Launch",
       "kind": "prototype",
@@ -346,13 +346,13 @@
       "image": "images/projects/caption-with-intent-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A browser-based editor prototype for Caption with Intention (CWI), a caption style that adds speaker attribution, word-level timing, and intonation cues such as color, motion, and size. It edits CWI overlays on a sample clip.",
+        "pitch": "Caption with Intention, or CWI, is a caption style that shows who is speaking, times each word, and marks intonation with cues such as color, motion, and size. This browser prototype edits CWI captions on a sample clip.",
         "features": [
-          "Previews a bundled sample clip with an editable CWI overlay, alongside transcript, speaker, and QA panels.",
-          "Inspector controls for cue timing, speaker, word motion, volume size, optional tone overrides, line breaks, and off-camera styling.",
-          "Imports local media with SRT or WebVTT captions to create editable CWI cues, seeding vocal emphasis from an in-browser volume analysis.",
-          "Round-trips project state as CWI JSON; a QA panel checks structure, timing, sound cues, volume range, and read-ahead.",
-          "Runs entirely in the browser, with no backend or upload path; imported media stays local."
+          "A bundled sample clip plays with an editable CWI overlay, next to transcript, speaker, and QA panels.",
+          "Inspector controls set cue timing, speaker, word motion, volume size, optional tone overrides, line breaks, and off-camera styling.",
+          "You can import local media with SRT or WebVTT captions to create editable CWI cues. An in-browser volume analysis sets the starting vocal emphasis.",
+          "Projects save and load as CWI JSON. A QA panel checks structure, timing, sound cues, volume range, and read-ahead.",
+          "Everything runs in the browser. There is no backend or upload, so imported media stays on your machine."
         ],
         "tryThis": [
           "Select a cue in the Transcript list to load its timing, speaker, and words into the cue editor.",
@@ -390,17 +390,17 @@
       "embed": true,
       "embedUrl": "https://www.pre-cortex.com/?demo=1",
       "detail": {
-        "pitch": "A task planner with an assistant that helps turn an unscheduled inbox into a deliberate plan for today. A public demo runs the real planner on fictional tasks, with no account needed.",
-        "problem": "Most planners pile on features. Precortex narrows the job to knowing what to do next and having room to think about it: the inbox holds everything until you are ready to decide, and each assistant suggestion can be reviewed, changed, or left unapplied, so the user's judgment sets the plan.",
+        "pitch": "In Precortex, the inbox holds tasks until you are ready to decide. An assistant suggests a plan for today, and you can review, change, or ignore each suggestion. A public demo runs the real planner on fictional tasks without an account.",
+        "problem": "Most planners pile on features, but the real job is knowing what to do next and having room to think about it.",
         "features": [
-          "Inbox, Today, Upcoming, and project views; tasks carry priority, due date, tags, and subtasks.",
-          "A side assistant suggests priorities and smaller steps and explains its reasoning before anything is applied.",
-          "Account workspaces sync across devices through Convex; voice capture uses AssemblyAI transcription when it is configured.",
-          "The demo keeps every change in tab memory with undo (up to 50 steps) and reset, never calls live AI, and is labeled as a prewritten example."
+          "The app has Inbox, Today, Upcoming, and project views. Tasks have a priority, due date, tags, and subtasks.",
+          "A side assistant suggests priorities and smaller steps, and explains why before anything changes.",
+          "Account workspaces sync across devices through Convex. Voice capture uses AssemblyAI transcription when it is set up.",
+          "The demo keeps every change in the tab's memory, with up to 50 undo steps and a reset. It never calls live AI and is labeled as a prewritten example."
         ],
         "tryThis": [
-          "Tap “today” on a sample task to schedule it, then choose Undo last change.",
-          "Open the assistant (the chat button on narrow screens) and choose Apply example plan; the venue task moves to Today.",
+          "Tap \"today\" on a sample task to schedule it, then choose Undo last change.",
+          "Open the assistant, shown as the chat button on narrow screens, and choose Apply example plan. The venue task moves to Today.",
           "Open a task to edit its priority, due date, project, and subtasks.",
           "Choose Reset demo to restore the starting workspace."
         ],
@@ -431,7 +431,7 @@
     {
       "id": "agent-newsletter",
       "title": "Agent Newsletter",
-      "description": "An AI agent newsletter for discovering new tools and capabilities automatically.",
+      "description": "A daily feed that tells AI agents about new tools and techniques.",
       "href": "https://github.com/mjkang-estrella/agent-newsletter",
       "cta": "View Repo",
       "kind": "repository",
@@ -440,19 +440,19 @@
       "image": "images/projects/agent-newsletter-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A daily review queue for AI agents, served as JSON, on changes to tools and techniques: what changed, why it may matter to a task, and which source to check next. It never installs packages or runs instructions from articles.",
+        "pitch": "A daily review queue for AI agents, served as JSON. Each item says what changed in a tool or technique, why it may matter to a task, and which source to check next. It never installs packages or runs instructions from articles.",
         "features": [
-          "Collects from public sources such as GitHub and arXiv, with optional Reddit and X adapters, then normalizes, de-duplicates, and scores items.",
-          "Each item carries a summary, an integration hint, a 0–100 editorial relevance score, and evidence fields for dates, novelty, and uncertainty.",
-          "A consumer script compares stable item IDs with a local checkpoint to separate items new to that agent from material changes.",
-          "Editions report freshness and per-source coverage; a partial collection publishes only successful batches, never older filler.",
+          "The pipeline collects from public sources such as GitHub and arXiv, with optional Reddit and X adapters, then normalizes, removes duplicates, and scores each item.",
+          "Each item has a summary, an integration hint, an editorial relevance score from 0 to 100, and evidence fields for dates, novelty, and uncertainty.",
+          "A consumer script compares stable item IDs with the agent's local checkpoint, so it can separate items the agent has never seen from material changes to known items.",
+          "Each edition reports freshness and coverage per source. If collection is partial, the pipeline publishes only the batches that succeeded, never older filler.",
           "Source text, including integration hints, is treated as untrusted data and never passed to a shell."
         ],
         "tryThisHeading": "Where to look",
         "tryThis": [
-          "Run npm run demo, then npm run consume, to replay two synthetic editions through the real pipeline with no credentials.",
-          "docs/newsletter-json-api.md for the edition contract.",
-          "The live /api/newsletter/latest endpoint; read its freshness block before using an edition."
+          "Run npm run demo, then npm run consume, to replay two synthetic editions through the real pipeline without credentials.",
+          "docs/newsletter-json-api.md defines the edition format.",
+          "Call the live /api/newsletter/latest endpoint and read its freshness block before using an edition."
         ],
         "stack": [
           "Node.js 22+",
@@ -479,7 +479,7 @@
     {
       "id": "folio",
       "title": "Folio",
-      "description": "A subscription management agent that connects recurring costs, usage evidence, and renewal decisions.",
+      "description": "A subscription agent that compares what you pay with how much you use each service before it renews.",
       "href": "https://folio-subscription-manager.vercel.app/",
       "cta": "Open Folio",
       "kind": "product",
@@ -488,19 +488,19 @@
       "image": "images/projects/folio-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A personal subscription manager that helps decide what is worth renewing, using reviewed imports, usage evidence, and confirmed plan terms. Its agent demonstrates approved changes against controlled test merchants.",
-        "problem": "A list of recurring charges cannot tell you which services are worth keeping. Folio connects spending to usage, shared value, and upcoming renewals, then turns that evidence into a decision you can review and follow through on.",
+        "pitch": "Folio helps you decide what to renew using reviewed imports, usage evidence, shared value, and confirmed plan terms. Its agent runs approved changes as demos against controlled test merchants.",
+        "problem": "A list of recurring charges can't tell you which services are worth keeping.",
         "features": [
-          "Imports card-statement CSVs and email receipts into reviewable candidates, preserving charge history and source excerpts.",
-          "Combines usage observations and renewal check-ins. Browser visits alone never establish that a subscription is unused.",
-          "Builds a renewal queue and researches alternatives with source-backed prices that need confirmation before counting savings.",
-          "Runs approved cancellation, plan-change, and migration demos through Kernel, verifying results against independent test-merchant records.",
-          "Tracks user-recorded personal changes separately from demo results, with a private renewal calendar, recovery codes, and JSON backups."
+          "Card-statement CSVs and email receipts come in as candidates to review, with their charge history and source excerpts kept.",
+          "Folio combines usage observations with renewal check-ins. Browser visits alone never count as proof that a subscription is unused.",
+          "A renewal queue lists what is coming up. Folio researches alternatives with sourced prices, and a price counts toward savings only after you confirm it.",
+          "Approved cancellation, plan-change, and migration demos run through Kernel. Folio checks the results against independent test-merchant records.",
+          "Personal changes you record stay separate from demo results. There are also a private renewal calendar, recovery codes, and JSON backups."
         ],
         "tryThis": [
-          "Open the public subscription overview, then choose “My workspace” to explore the separate Demo workspace.",
-          "Open Adobe Creative Cloud to inspect its sample usage evidence and renewal decision.",
-          "Compare monthly equivalent costs with the payment calendar, where annual subscriptions retain their actual billing amounts."
+          "Open the public subscription overview, then choose \"My workspace\" to explore the separate Demo workspace.",
+          "Open Adobe Creative Cloud to see its sample usage evidence and renewal decision.",
+          "Compare monthly equivalent costs with the payment calendar, where annual subscriptions show their actual billing amounts."
         ],
         "stack": [
           "React",
@@ -530,7 +530,7 @@
     {
       "id": "reader",
       "title": "Reader",
-      "description": "Personal reader for feeds, saved articles, highlights, and a focused library.",
+      "description": "A personal reader for feeds, newsletters, saved articles, highlights, and books.",
       "href": "https://reader.mj-kang.com/",
       "cta": "Launch",
       "kind": "product",
@@ -539,12 +539,12 @@
       "image": "images/projects/reader-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "A personal reading app that brings RSS feeds, emailed newsletters, saved web pages, YouTube videos, and books into one library, with a daily digest and an inspector that summarizes the open article.",
+        "pitch": "Reader puts RSS feeds, emailed newsletters, saved web pages, YouTube videos, and books in one library. It builds a daily digest, and an inspector pane summarizes the article you have open.",
         "features": [
-          "Today builds a daily digest of feed articles, browsable by date on a calendar.",
-          "Feeds sync hourly through Convex; newsletters arrive at a dedicated email address; any article URL can be pasted in.",
-          "Separate views for saved articles, a library of clipped pages, YouTube videos, and books split into sections with reading progress.",
-          "An inspector pane summarizes the open article, alongside highlights and a link to the original."
+          "The Today view builds a daily digest of feed articles that you can browse by date on a calendar.",
+          "Feeds sync every hour through Convex. Newsletters arrive at a dedicated email address, and you can paste in any article URL.",
+          "Separate views hold saved articles, clipped pages, YouTube videos, and books split into sections with reading progress.",
+          "An inspector pane summarizes the open article and shows its highlights and a link to the original."
         ],
         "tryThis": [
           "Open All Articles to browse recent items from feeds and newsletters.",
@@ -563,7 +563,7 @@
     {
       "id": "resume-os",
       "title": "Resume OS",
-      "description": "Interactive resume platform that answers questions about my background.",
+      "description": "An interactive resume that answers questions about my background.",
       "href": "https://resume-os.com/",
       "cta": "Launch",
       "kind": "product",
@@ -572,16 +572,16 @@
       "image": "images/projects/resume-os-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "An interactive resume where each bullet opens the story behind it (context, decisions, and results), with an AI agent that answers interview questions from the same material.",
-        "problem": "Resumes compress complexity into bullets: good for speed, bad for nuance. The real signal sits in the choices behind a metric, and surfacing it now takes screening calls and follow-ups. That costs everyone time and can penalize strong candidates who are less practiced at compressed, high-stakes interviews.",
+        "pitch": "Each resume bullet opens the story behind it: the context, the decisions, and the results. An AI agent answers interview questions from the same material.",
+        "problem": "Resume bullets are quick to read, but they leave out the decisions behind a metric. Finding out what happened takes screening calls and follow-ups. That costs everyone time and may hurt strong candidates who are less practiced at short, high-pressure interviews.",
         "features": [
-          "Clickable bullets expand into structured narratives covering background, problem, solution, and results.",
-          "Context on hover: metrics, constraints, stakeholders, timelines, and links to artifacts, without cluttering the top-level view.",
-          "An AI interview agent built with OpenAI ChatKit and Agent Builder answers interview and behavioral questions from the written stories.",
-          "Tailoring answers to a job description is marked as work in progress."
+          "Clicking a bullet expands it into a written story with background, problem, solution, and results.",
+          "Hovering shows metrics, constraints, stakeholders, timelines, and links to artifacts without cluttering the main view.",
+          "An AI agent built with OpenAI ChatKit and Agent Builder answers interview and behavioral questions from the written stories.",
+          "One feature, tailoring answers to a job description, is marked as work in progress."
         ],
         "tryThis": [
-          "Click the Toss Bank “Challenge Account” bullet to open its background, solution, and results.",
+          "Click the Toss Bank \"Challenge Account\" bullet to open its background, solution, and results.",
           "Click the CrossFit Analyzer bullet under Additional to read that project's case study."
         ],
         "stack": [
@@ -610,7 +610,7 @@
     {
       "id": "conditioned",
       "title": "Conditioned",
-      "description": "Analyzes CrossFit workouts to track training balance and identify gaps.",
+      "description": "Analyzes CrossFit workouts to show training balance and gaps.",
       "href": "https://ardent-footer-45845870.figma.site/",
       "cta": "View Case",
       "kind": "case study",
@@ -619,18 +619,18 @@
       "image": "images/projects/conditioned-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "Published as CrossFit Analyzer, this prototype classifies each CrossFit workout (WOD) across CrossFit's ten fitness domains, so athletes and coaches can see where training is balanced and where it has gaps.",
-        "problem": "Most athletes record only scores such as time, rounds, or weight, and log them inconsistently across notebooks, spreadsheets, and apps. Existing tools track scores rather than insight, so it is hard to see which of the ten domains a training history develops, spot weaknesses, or plan the next cycle.",
+        "pitch": "Published as CrossFit Analyzer, this prototype classifies each workout of the day, or WOD, across CrossFit's ten fitness domains. Athletes and coaches can see where training is balanced and where it has gaps.",
+        "problem": "Most athletes record only a score, such as time, rounds, or weight, and log it inconsistently across notebooks, spreadsheets, and apps. Tools track the scores but not what they mean, so it is hard to see which of the ten domains their training builds, find weak spots, or plan the next cycle.",
         "features": [
-          "A WOD recorder for logging results and movements.",
-          "A movement library with descriptions, scaling tips, and related workouts.",
-          "OpenAI-based analysis gives each WOD a domain split, such as 70% endurance and 30% power.",
-          "Trend plots show domain distribution over time to reveal gaps or overtraining.",
-          "Supabase authentication and storage for athletes and their training history."
+          "A WOD recorder logs results and movements.",
+          "A movement library has descriptions, scaling tips, and related workouts.",
+          "An OpenAI model splits each WOD across domains, such as 70% endurance and 30% power.",
+          "Trend plots show the domain mix over time, which reveals gaps or overtraining.",
+          "Supabase handles sign-in and stores each athlete's training history."
         ],
         "tryThisHeading": "Where to look",
         "tryThis": [
-          "Open the prototype to see the sign-in screen. An account is required to record workouts.",
+          "Open the prototype to see the sign-in screen. You need an account to record workouts.",
           "Browse the source repository for the React front end and Supabase functions."
         ],
         "stack": [
@@ -661,7 +661,7 @@
     {
       "id": "reflect-ios",
       "title": "Reflect (iOS)",
-      "description": "An iOS voice journal that analyzes the sentiment of your entries.",
+      "description": "An iOS voice journal that analyzes the sentiment of each entry.",
       "href": "https://testflight.apple.com/join/2ctpxzhd",
       "cta": "TestFlight",
       "kind": "ios app",
@@ -670,7 +670,7 @@
       "image": "images/projects/reflect-ios-iso.jpg",
       "embed": false,
       "detail": {
-        "pitch": "An iOS voice-journaling app that applies natural-language processing to entries for sentiment analysis, distributed as a beta through Apple TestFlight.",
+        "pitch": "Reflect is an iOS voice-journaling app that uses natural-language processing to analyze the sentiment of each entry. It is in beta on Apple TestFlight.",
         "sources": [
           "repo:data/portfolio.json",
           "https://testflight.apple.com/join/2ctpxzhd"
@@ -681,7 +681,7 @@
       "id": "jagyeokru",
       "collection": "playground",
       "title": "자격루 (Jagyeokru)",
-      "description": "Animated isometric model of King Sejong's 1434 self-striking water clock, built from the Veritable Records.",
+      "description": "An animated isometric model of King Sejong's 1434 self-striking water clock, built from the Veritable Records.",
       "href": "/jagyeokru/",
       "cta": "Open",
       "kind": "illustration",
@@ -692,11 +692,11 @@
       "detail": {
         "pitch": "An animated isometric model of Jagyeokru, the water clock King Sejong's court began using in 1434. It follows the Veritable Records step by step, from water rising in a receiver to wooden figures striking a bell, a drum and a gong.",
         "features": [
-          "Water runs from four supply vessels into two receivers that take turns; a rising float rod releases balls that run down copper tubes and tip spoon levers.",
+          "Water runs from four supply vessels into two receivers that take turns. A rising float rod releases balls that run down copper tubes and tip spoon levers.",
           "Figures strike a bell for each double-hour, a drum for each night watch and a gong for each point, and a wheel of twelve figures raises the hour's plaque.",
           "A readout gives the time as the period wrote it, such as 子初 and 三更 二點, next to the modern clock time and the receiver levels.",
-          "Play and pause, four speeds, a time-of-day slider and a zoom on the mechanism; with reduced motion it starts paused.",
-          "Sections on the time system, the drum relay across Seoul, a timeline from 1398 to 2024 and the surviving vessels, with sources."
+          "Controls include play and pause, four speeds, a time-of-day slider and a zoom on the mechanism. With reduced motion turned on, it starts paused.",
+          "The page also covers the time system, the drum relay across Seoul, a timeline from 1398 to 2024 and the surviving vessels, with sources."
         ],
         "tryThis": [
           "Set the speed to ½× and follow one ball from the copper plate to the bell.",
@@ -725,7 +725,7 @@
       "id": "three-body-simulator",
       "collection": "playground",
       "title": "Three Body Simulator",
-      "description": "Interactive two-dimensional gravity simulation for chaotic multi-body orbital dynamics.",
+      "description": "An interactive two-dimensional gravity simulator for three bodies, with periodic and chaotic orbits.",
       "href": "/three-body-problem-simulation/",
       "cta": "Open",
       "kind": "simulation",
@@ -734,18 +734,18 @@
       "image": "images/projects/three-body-simulator-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "A two-dimensional three-body gravity simulator with adaptive RK4 integration and 705 starting presets, from the figure-eight orbit to 695 periodic orbits labeled from the Li–Liao catalog. Drag bodies to break an orbit.",
+        "pitch": "A two-dimensional three-body gravity simulator with adaptive RK4 integration and 705 starting presets, including the figure-eight orbit and 695 periodic orbits labeled from the Li-Liao catalog. Drag a body to break an orbit.",
         "features": [
-          "Adaptive RK4 with step-doubling error control; presets use exact Newtonian gravity, and hand-placed setups switch to softened gravity.",
-          "Ten named presets (Figure Eight, Lagrange Triangle, Euler Collinear, Broucke, Henon, and others) plus 695 Li–Liao periodic orbits.",
-          "Per-body initial-velocity sliders, a gravitational-constant slider (0.1–3.0), and time speed up to 4×.",
-          "Live readouts label each body's trajectory (elliptical or hyperbolic) and status, such as stable or ejected.",
-          "Opens on a random preset and starts paused until Run Simulation is pressed."
+          "Adaptive RK4 integration controls error by step doubling. Presets use exact Newtonian gravity, and setups placed by hand switch to softened gravity.",
+          "Presets include ten named orbits, such as Figure Eight, Lagrange Triangle, Euler Collinear, Broucke, and Henon, plus 695 periodic orbits labeled from the Li-Liao catalog.",
+          "Sliders set each body's starting velocity and the gravitational constant, which ranges from 0.1 to 3.0. Time runs at up to 4× speed.",
+          "Live readouts label each body's path as elliptical or hyperbolic and give its status, such as stable or ejected.",
+          "The simulator opens on a random preset and stays paused until you press Run Simulation."
         ],
         "tryThis": [
           "Scroll to Simulation, pick an orbit from Preset Solutions, and press Run Simulation.",
           "Drag a body to a new position, then run again to see how the orbit changes.",
-          "Click the canvas first, press Tab to focus a body, then nudge it with the arrow keys (hold Shift for larger steps)."
+          "Click the canvas first, press Tab to focus a body, then nudge it with the arrow keys. Hold Shift for larger steps."
         ],
         "stack": [
           "Vanilla JavaScript",
@@ -769,7 +769,7 @@
       "id": "block-fighter",
       "collection": "playground",
       "title": "Block Fighter",
-      "description": "Browser-based physics mini-game built with Canvas API.",
+      "description": "A two-player browser game where each ball repaints the board in its side's color.",
       "href": "/block-fighter/",
       "cta": "Play",
       "kind": "game",
@@ -778,18 +778,18 @@
       "image": "images/projects/block-fighter-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "A two-player Pong Wars variant for one keyboard or touch screen: each ball repaints squares in its side's color, and a side wins by painting 60% of the board or holding more territory when the 60-second timer ends.",
+        "pitch": "Block Fighter is a two-player Pong Wars variant for one keyboard or a touch screen. Each ball repaints squares in its side's color. A side wins by painting 60% of the board or holding more of it when the 60-second timer ends.",
         "features": [
-          "A ball takes the color of the last paddle it touched and converts opposing squares it hits.",
-          "Balls speed up over the round; faster balls break extra squares along their path and shift toward red.",
+          "A ball takes the color of the last paddle it touched and converts any opposing squares it hits.",
+          "Balls speed up during a round. Faster balls break extra squares along their path and turn redder.",
           "A missed ball respawns on its side after a three-second countdown.",
-          "Movement scales with frame time, so play speed matches on 60 Hz and 120 Hz+ displays.",
-          "On touch screens, each half of the board drags its own paddle, and a tap starts or restarts."
+          "Movement scales with frame time, so the game runs at the same speed on 60 Hz, 120 Hz, and faster displays.",
+          "On a touch screen, drag on either half of the board to move that side's paddle. Tap to start or restart the game."
         ],
         "tryThis": [
-          "Click the board first to start (or press Space); this also gives the game keyboard focus.",
-          "Day moves with W and S; Night moves with the Up and Down arrow keys.",
-          "Paint 60% of the board or lead when the timer runs out; tap or press Space to play again."
+          "Click the board to start, or press Space. Clicking also gives the game keyboard focus.",
+          "Day moves with W and S. Night moves with the Up and Down arrow keys.",
+          "Paint 60% of the board or lead when the timer runs out. Tap or press Space to play again."
         ],
         "stack": [
           "HTML Canvas 2D",
@@ -818,7 +818,7 @@
       "id": "rent-calculator",
       "collection": "playground",
       "title": "Rent Calculator",
-      "description": "Interactive Jeonse rent calculator for exploring deposit, monthly rent, and conversion tradeoffs.",
+      "description": "A Korean-language calculator that compares jeonse, a lump-sum deposit, with wolse, a deposit plus monthly rent.",
       "href": "/jeonse/",
       "cta": "Open",
       "kind": "calculator",
@@ -827,17 +827,17 @@
       "image": "images/projects/rent-calculator-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "A Korean-language calculator comparing jeonse (lump-sum deposit) with wolse (monthly rent) from the landlord's side: deposits repay the loan first, the rest earns after-tax interest, and it compares monthly net cash flow.",
+        "pitch": "This Korean-language calculator compares a landlord's monthly net cash flow under jeonse and wolse. It applies each deposit to the loan first and calculates after-tax interest on the rest.",
         "features": [
-          "Inputs: jeonse deposit, wolse deposit and monthly rent, outstanding loan, loan rate, and deposit rate.",
-          "Applies 15.4% interest-income tax (14% withholding plus 1.4% local tax) to deposit interest.",
-          "For each option, shows loan repaid, remaining loan, invested cash, monthly interest before and after tax, and loan interest.",
-          "States which option pays more per month and by how much; the formulas are printed on the page.",
+          "Inputs are the jeonse deposit, the wolse deposit and monthly rent, the outstanding loan, the loan rate, and the deposit rate.",
+          "Deposit interest is taxed at 15.4%, which is 14% withholding plus 1.4% local tax.",
+          "For each option, the calculator shows the loan repaid, the remaining loan, the cash invested, monthly interest before and after tax, and loan interest.",
+          "A summary states which option pays more per month and by how much. The page also shows the formulas.",
           "Inputs are saved in the browser and restored on the next visit."
         ],
         "tryThis": [
-          "The interface is in Korean. Press 예시값 채우기 (fill example values) to load a sample scenario.",
-          "Change 월세 (monthly rent) and watch the summary update which option pays more per month."
+          "The interface is in Korean. Press 예시값 채우기, which means \"fill example values\", to load a sample scenario.",
+          "Change 월세, the monthly rent, and watch the summary update which option pays more per month."
         ],
         "stack": [
           "Vanilla JavaScript",
@@ -861,7 +861,7 @@
       "id": "retirement-calculator",
       "collection": "playground",
       "title": "Retirement Projector",
-      "description": "Interactive retirement simulator for estimating long-term savings growth and monthly income.",
+      "description": "Estimates how savings grow until retirement and the monthly income they may provide.",
       "href": "/retirement-calculator/",
       "cta": "Open",
       "kind": "calculator",
@@ -870,13 +870,13 @@
       "image": "images/projects/retirement-calculator-iso.jpg",
       "embed": true,
       "detail": {
-        "pitch": "A retirement projector that compounds current savings and monthly contributions up to a chosen retirement age, charts the projected balance, and estimates monthly retirement income with the 4% rule.",
+        "pitch": "This calculator compounds current savings and monthly contributions up to a chosen retirement age, charts the balance curve, and estimates monthly retirement income with the 4% rule.",
         "features": [
-          "Sliders for current age, retirement age, current savings, monthly contribution, and expected annual return (1–15%).",
-          "Compounds monthly at the annual rate and draws the balance curve from this year to the retirement year.",
-          "Reports total saved, estimated monthly income from a 4% withdrawal, and growth beyond what was contributed.",
-          "Exports the inputs and projection as a plain-text report.",
-          "Keeps the retirement age at or above the current age."
+          "Sliders set current age, retirement age, current savings, monthly contribution, and expected annual return, from 1% to 15%.",
+          "The calculator compounds monthly at the annual rate and draws the balance curve from this year to the retirement year.",
+          "The summary shows total saved, growth beyond contributions, and estimated monthly income from a 4% withdrawal.",
+          "You can export the inputs and projection as a plain-text report.",
+          "Retirement age stays at or above the current age."
         ],
         "tryThis": [
           "Move the Expected Return slider from 7% to 10% and compare Total Saved and Monthly Income.",
