@@ -175,7 +175,7 @@
             features: textsOf(content, `${field("features")} li`),
             tryThisHeading: textOf(content, `${field("tryThis")} h3`),
             tryThis: textsOf(content, `${field("tryThis")} li`),
-            stack: textOf(content, `${field("stack")} p`),
+            stack: textsOf(content, `${field("stack")} li`).join(" · "),
         };
     };
 

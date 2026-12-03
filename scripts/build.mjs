@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { STACK_ICON_RULES, STACK_ICON_SPRITE, stackIconFor, symbolId } from "./stack-icons.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const INDEX = resolve(ROOT, "index.html");
@@ -378,8 +379,8 @@ const renderPlaygroundCard = (project) => {
 
 // data-detail-field lets the Copy-markdown export read a section without
 // depending on its visible heading.
-const detailSection = (field, heading, body) => [
-    `<section class="project-detail__section" data-detail-field="${field}">`,
+const detailSection = (field, heading, body, className = "") => [
+    `<section class="project-detail__section${className}" data-detail-field="${field}">`,
     `    <h3 class="project-detail__heading">${escapeHtml(heading)}</h3>`,
     ...body.map((row) => `    ${row}`),
     `</section>`,
@@ -390,6 +391,16 @@ const detailList = (tag, className, items) => [
     ...items.map((item) => `    <li>${escapeHtml(item)}</li>`),
     `</${tag}>`,
 ];
+
+/** One "Built with" entry: the tool's brand mark from the shared sprite when
+ *  scripts/stack-icons.mjs knows it, otherwise the name alone. */
+const stackItem = (label) => {
+    const slug = stackIconFor(label);
+    const logo = slug
+        ? `<svg class="project-detail__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${STACK_ICON_SPRITE}#${symbolId(slug)}" /></svg>`
+        : "";
+    return `    <li class="project-detail__tech">${logo}<span>${escapeHtml(label)}</span></li>`;
+};
 
 const githubIcon = `<svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>`;
 
@@ -418,38 +429,31 @@ const renderProjectDetail = (project) => {
     const openLabel = isVideo ? "Open video" : "Open full site";
     const title = escapeHtml(project.title);
 
+    // Right column: the story, read top to bottom. Without a written problem
+    // the pitch stands on its own as an overview rather than a "solution".
     const narrative = [
-        `<p class="project-detail__pitch" data-project-detail-pitch>${escapeHtml(detail.pitch)}</p>`,
         ...(detail.problem
-            ? detailSection("problem", "Why it exists", [
+            ? detailSection("problem", "Problem", [
                   `<p class="project-detail__text">${escapeHtml(detail.problem)}</p>`,
               ])
             : []),
+        ...detailSection("pitch", detail.problem ? "Solution" : "Overview", [
+            `<p class="project-detail__text project-detail__pitch" data-project-detail-pitch>${escapeHtml(detail.pitch)}</p>`,
+        ]),
         ...(detail.features
             ? detailSection(
                   "features",
-                  "What it does",
+                  "Details",
                   detailList("ul", "project-detail__list", detail.features)
               )
             : []),
         ...(detail.tryThis
             ? detailSection(
                   "tryThis",
-                  detail.tryThisHeading || "Try this",
+                  detail.tryThisHeading || "How to try it",
                   detailList("ol", "project-detail__steps", detail.tryThis)
               )
             : []),
-        ...(detail.stack
-            ? detailSection("stack", "Built with", [
-                  `<p class="project-detail__stack">${detail.stack
-                      .map(escapeHtml)
-                      .join(" · ")}</p>`,
-              ])
-            : []),
-        `<div class="project-detail__actions">`,
-        `    <a class="project-detail__cta" href="${escapeHtml(project.href)}"${externalLinkAttributes(project.href)}>${escapeHtml(ctaOf(project))}${externalMark(project.href)}</a>`,
-        ...(detail.links || []).map((link) => renderDetailLink(link, project)),
-        `</div>`,
     ];
 
     const liveControls = project.embed
@@ -470,53 +474,72 @@ const renderProjectDetail = (project) => {
           ]
         : [];
 
+    // Left column: what it looks like, what it is made of, where to go next.
+    const stage = [
+        `<div class="project-detail__stage"${project.embed ? ` data-embed-src="${escapeHtml(embedSrc)}"` : ""}${isVideo ? ' data-embed-type="video"' : ""}>`,
+        `    <div class="project-detail__toolbar">`,
+        `        <span class="project-detail__address" translate="no">${escapeHtml(displayHost(stageHref))}</span>`,
+        liveControls.map((row) => `    ${row}`),
+        project.embed ? `        <a class="project-detail__open" href="${escapeHtml(stageHref)}"${externalLinkAttributes(stageHref)}>${escapeHtml(openLabel)}${externalMark(stageHref)}</a>` : null,
+        `    </div>`,
+        `    <div class="project-detail__viewport">`,
+        ...(!isVideo ? [
+            `        <figure class="project-detail__media" data-project-detail-media>`,
+            `            <img`,
+            `                class="project-detail__image project-detail__image--flat"`,
+            `                src="${escapeHtml(project.image)}"`,
+            screenshot ? `                alt=""` : `                alt="Artwork for ${title}"`,
+            screenshot ? `                aria-hidden="true"` : null,
+            `                width="${flat.width}"`,
+            `                height="${flat.height}"`,
+            `                decoding="async"`,
+            `            />`,
+            ...(screenshot ? [
+                `            <img`,
+                `                class="project-detail__image project-detail__image--detail project-detail__image--screenshot"`,
+                `                src="${escapeHtml(project.screenshot)}"`,
+                `                alt="${escapeHtml(project.screenshotAlt || `Screenshot of ${project.title}`)}"`,
+                `                width="${screenshot.width}"`,
+                `                height="${screenshot.height}"`,
+                `                decoding="async"`,
+                `            />`,
+            ] : []),
+            `        </figure>`,
+        ] : []),
+        project.embed ? `        <p class="project-detail__status" role="status" data-project-detail-status></p>` : null,
+        `    </div>`,
+        `</div>`,
+    ];
+
+    const aside = [
+        ...stage.flat().filter((row) => row !== null),
+        ...tryButton.map((row) => row.slice(4)),
+        ...(detail.stack
+            ? detailSection(
+                  "stack",
+                  "Built with",
+                  [`<ul class="project-detail__stack">`, ...detail.stack.map(stackItem), `</ul>`],
+                  " project-detail__section--stack"
+              )
+            : []),
+        `<div class="project-detail__actions">`,
+        `    <a class="project-detail__cta" href="${escapeHtml(project.href)}"${externalLinkAttributes(project.href)}>${escapeHtml(ctaOf(project))}${externalMark(project.href)}</a>`,
+        ...(detail.links || []).map((link) => renderDetailLink(link, project)),
+        `</div>`,
+    ];
+
     return lines(
         2,
         `<template data-project-detail="${escapeHtml(project.id)}">`,
         `    <header class="project-detail__header">`,
-        `        <p class="project-detail__meta">`,
-        `            <span>${escapeHtml(project.kind)}</span>`,
-        project.domain ? `            <span>${escapeHtml(project.domain)}</span>` : null,
-        `            <span>${escapeHtml(project.status)}</span>`,
-        `        </p>`,
         `        <h2 class="project-detail__title" data-project-detail-title>${title}</h2>`,
+        `        <p class="project-detail__summary">${escapeHtml(project.description)}</p>`,
         `    </header>`,
+        `    <div class="project-detail__aside">`,
+        aside.map((row) => `        ${row}`),
+        `    </div>`,
         `    <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About ${title}">`,
         narrative.map((row) => `        ${row}`),
-        `    </div>`,
-        `    <div class="project-detail__stage"${project.embed ? ` data-embed-src="${escapeHtml(embedSrc)}"` : ""}${isVideo ? ' data-embed-type="video"' : ""}>`,
-        `        <div class="project-detail__toolbar">`,
-        `            <span class="project-detail__address" translate="no">${escapeHtml(displayHost(stageHref))}</span>`,
-        liveControls.map((row) => `        ${row}`),
-        project.embed ? `            <a class="project-detail__open" href="${escapeHtml(stageHref)}"${externalLinkAttributes(stageHref)}>${escapeHtml(openLabel)}${externalMark(stageHref)}</a>` : null,
-        `        </div>`,
-        `        <div class="project-detail__viewport">`,
-        ...(!isVideo ? [
-            `            <figure class="project-detail__media" data-project-detail-media>`,
-            `                <img`,
-            `                    class="project-detail__image project-detail__image--flat"`,
-            `                    src="${escapeHtml(project.image)}"`,
-            screenshot ? `                    alt=""` : `                    alt="Artwork for ${title}"`,
-            screenshot ? `                    aria-hidden="true"` : null,
-            `                    width="${flat.width}"`,
-            `                    height="${flat.height}"`,
-            `                    decoding="async"`,
-            `                />`,
-            ...(screenshot ? [
-                `                <img`,
-                `                    class="project-detail__image project-detail__image--detail project-detail__image--screenshot"`,
-                `                    src="${escapeHtml(project.screenshot)}"`,
-                `                    alt="${escapeHtml(project.screenshotAlt || `Screenshot of ${project.title}`)}"`,
-                `                    width="${screenshot.width}"`,
-                `                    height="${screenshot.height}"`,
-                `                    decoding="async"`,
-                `                />`,
-            ] : []),
-            `            </figure>`,
-        ] : []),
-        tryButton.map((row) => `        ${row}`),
-        project.embed ? `            <p class="project-detail__status" role="status" data-project-detail-status></p>` : null,
-        `        </div>`,
         `    </div>`,
         `</template>`
     );
@@ -651,8 +674,25 @@ const applyRegions = (html, regions) => {
     return output;
 };
 
+/** The popup points at symbols in the committed sprite, so a rule added
+ *  without regenerating it would render an empty logo slot. */
+const validateStackIcons = () => {
+    const sprite = readFileSync(resolve(ROOT, STACK_ICON_SPRITE), "utf8");
+    const missing = STACK_ICON_RULES.map(([, slug]) => slug).filter(
+        (slug) => !sprite.includes(`id="${symbolId(slug)}"`)
+    );
+
+    if (missing.length) {
+        console.error(
+            `${STACK_ICON_SPRITE} is missing ${missing.join(", ")}. Run \`node scripts/stack-icons.mjs\`.`
+        );
+        process.exit(1);
+    }
+};
+
 const data = JSON.parse(readFileSync(DATA, "utf8"));
 validatePortfolio(data);
+validateStackIcons();
 const current = readFileSync(INDEX, "utf8");
 const next = applyRegions(current, renderRegions(data));
 
