@@ -111,8 +111,9 @@ TestFlight. A `frame-src` or `frame-ancestors` CSP added at the CDN later
 would break embeds the same way.
 
 Set `screenshot` to a local JPEG of the real homepage or public demo to show it
-in the popup. Screenshots fit without cropping. Without a screenshot the popup
-shows the `image` artwork instead. On the grid, the artwork is grayscale until
+in the popup, and use `screenshotAlt` to describe what it shows. Screenshots
+fit without cropping, under an address bar with the project's host. Without a
+screenshot the popup shows the `image` artwork instead. On the grid, the artwork is grayscale until
 hover or keyboard focus, which brings back its colors and zooms it in a
 little. Reduced motion turns off the transition and the zoom.
 

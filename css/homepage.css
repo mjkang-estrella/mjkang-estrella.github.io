@@ -1109,6 +1109,51 @@ html.has-motion [data-reveal].is-visible {
     transform: scale(calc(1 + 0.035 * var(--motion-scale)));
 }
 
+/* Trace in painter's order, then dissolve into the original textured image. */
+.thumbnail-drawing {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: scale(calc(1 + 0.035 * var(--motion-scale)));
+    animation: drawing-finish 160ms 1450ms both;
+}
+
+.thumbnail-drawing g > * {
+    animation: drawing-color 260ms calc(var(--start) + 260ms) both;
+}
+
+.thumbnail-drawing [pathLength] {
+    stroke-dasharray: 1 1;
+    animation: drawing-trace 480ms ease-out var(--start) both,
+        drawing-color 260ms calc(var(--start) + 260ms) both;
+}
+
+.thumbnail-drawing [stroke-dasharray] {
+    animation: drawing-detail 350ms var(--start) both;
+}
+
+@keyframes drawing-trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawing-color {
+    from { fill-opacity: 0; }
+    to { fill-opacity: 1; }
+}
+
+@keyframes drawing-detail {
+    from { stroke-opacity: 0; }
+    to { stroke-opacity: 1; }
+}
+
+@keyframes drawing-finish {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
 .project-info {
     padding: 1rem;
     flex-grow: 1;
@@ -1520,9 +1565,12 @@ html.has-motion [data-reveal].is-visible {
     position: sticky;
 }
 
-/* The stage is the left column's picture until a demo starts. Its toolbar
-   (address, Restart, Exit demo, Open full site) only shows while live. */
+/* The stage is the left column's picture, framed like a small browser
+   window: an address bar over the screenshot. Restart, Exit demo and Open
+   full site join the bar only while a demo is live. */
 .project-detail__stage {
+    border: var(--border-width) solid var(--ink-color);
+    box-shadow: var(--shadow-soft);
     display: grid;
     flex: none;
     grid-template-rows: auto minmax(0, 1fr);
@@ -1533,17 +1581,17 @@ html.has-motion [data-reveal].is-visible {
     align-items: center;
     background: var(--surface-elevated);
     border-bottom: var(--border-width) solid var(--ink-color);
-    display: none;
+    display: flex;
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     font-size: 0.74rem;
     gap: 4px;
-    min-height: 44px;
+    min-height: 34px;
     min-width: 0;
     padding: 0 6px 0 14px;
 }
 
 .project-detail.is-live .project-detail__toolbar {
-    display: flex;
+    min-height: 44px;
 }
 
 .project-detail__address {
@@ -1555,7 +1603,7 @@ html.has-motion [data-reveal].is-visible {
     white-space: nowrap;
 }
 
-.project-detail__address::before {
+.project-detail__stage[data-embed-src] .project-detail__address::before {
     border: 1px solid currentColor;
     border-radius: 50%;
     content: "";
@@ -1600,7 +1648,12 @@ html.has-motion [data-reveal].is-visible {
 }
 
 .project-detail__open {
+    display: none;
     font-weight: 700;
+}
+
+.project-detail.is-live .project-detail__open {
+    display: inline-flex;
 }
 
 .project-detail__viewport {
@@ -1615,8 +1668,6 @@ html.has-motion [data-reveal].is-visible {
 .project-detail__media {
     aspect-ratio: 16 / 10;
     background: var(--surface-color);
-    border: var(--border-width) solid var(--ink-color);
-    box-shadow: var(--shadow-soft);
     flex: none;
     overflow: hidden;
     position: relative;
@@ -1634,10 +1685,18 @@ html.has-motion [data-reveal].is-visible {
 .project-detail__image--screenshot {
     background: var(--surface-color);
     object-fit: contain;
+    opacity: 0;
 }
 
+.project-detail__image--screenshot.is-loaded {
+    opacity: 1;
+}
+
+/* Sits just under the stage, closer than the column's 32px gap. */
 .project-detail__try {
+    align-self: flex-start;
     flex: none;
+    margin-top: -18px;
 }
 
 .project-detail__try[hidden] {
@@ -1695,12 +1754,7 @@ html.has-motion [data-reveal].is-visible {
     color: var(--ink-color);
 }
 
-/* A demo video plays where the picture would be, framed with its toolbar. */
-.project-detail__stage[data-embed-type="video"] {
-    border: var(--border-width) solid var(--ink-color);
-    box-shadow: var(--shadow-soft);
-}
-
+/* A demo video plays where the picture would be. */
 .project-detail__stage[data-embed-type="video"] .project-detail__viewport {
     aspect-ratio: 16 / 9;
     background: var(--surface-media);
@@ -1728,6 +1782,8 @@ html.has-motion [data-reveal].is-visible {
 
 .project-detail.is-live:not(.is-video) .project-detail__stage {
     background: var(--surface-media);
+    border: 0;
+    box-shadow: none;
     flex: 1 1 auto;
     min-height: 0;
 }
@@ -2156,9 +2212,10 @@ html.has-motion [data-reveal].is-visible {
     }
 
     .project-detail__stage {
+        margin: 18px 18px 0;
         order: 1;
-        padding: 18px 18px 0;
     }
+
 
     .project-detail__narrative {
         flex: none;
@@ -2193,7 +2250,7 @@ html.has-motion [data-reveal].is-visible {
     }
 
     .project-detail.is-live:not(.is-video) .project-detail__stage {
-        padding: 0;
+        margin: 0;
     }
 }
 

@@ -49,6 +49,7 @@ const PROJECT_KEYS = new Set([
     "status",
     "image",
     "screenshot",
+    "screenshotAlt",
     "embed",
     "embedUrl",
     "embedLabel",
@@ -129,6 +130,10 @@ const validatePortfolio = (data) => {
 
         if (project.screenshot !== undefined && !isText(project.screenshot)) {
             fail("screenshot must be a non-empty local JPEG path");
+        }
+        if (project.screenshotAlt !== undefined &&
+            (!isText(project.screenshotAlt) || !isText(project.screenshot))) {
+            fail("screenshotAlt must be non-empty text and requires a screenshot");
         }
 
         if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(project.id || "")) {
@@ -265,7 +270,7 @@ const lines = (level, ...rows) =>
         .join("\n");
 
 const externalLinkAttributes = (href) =>
-    isExternal(href) ? ` target="_blank" rel="noopener noreferrer"` : "";
+    isExternal(href) ? ` target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab"` : "";
 
 const externalMark = (href) =>
     isExternal(href) ? ` <span aria-hidden="true">↗</span>` : "";
@@ -421,7 +426,7 @@ const renderProjectDetail = (project) => {
     const embedSrc = project.embedUrl || project.href;
     const stageHref = project.embed ? embedSrc : project.href;
     const isVideo = project.embedType === "video";
-    const openLabel = isVideo ? "Open video" : project.embed ? "Open full site" : ctaOf(project);
+    const openLabel = isVideo ? "Open video" : "Open full site";
     const title = escapeHtml(project.title);
 
     // Right column: the story, read top to bottom. Without a written problem
@@ -475,7 +480,7 @@ const renderProjectDetail = (project) => {
         `    <div class="project-detail__toolbar">`,
         `        <span class="project-detail__address" translate="no">${escapeHtml(displayHost(stageHref))}</span>`,
         liveControls.map((row) => `    ${row}`),
-        `        <a class="project-detail__open" href="${escapeHtml(stageHref)}"${externalLinkAttributes(stageHref)}>${escapeHtml(openLabel)}${externalMark(stageHref)}</a>`,
+        project.embed ? `        <a class="project-detail__open" href="${escapeHtml(stageHref)}"${externalLinkAttributes(stageHref)}>${escapeHtml(openLabel)}${externalMark(stageHref)}</a>` : null,
         `    </div>`,
         `    <div class="project-detail__viewport">`,
         ...(!isVideo ? [
@@ -493,7 +498,7 @@ const renderProjectDetail = (project) => {
                 `            <img`,
                 `                class="project-detail__image project-detail__image--detail project-detail__image--screenshot"`,
                 `                src="${escapeHtml(project.screenshot)}"`,
-                `                alt="Screenshot of ${title}"`,
+                `                alt="${escapeHtml(project.screenshotAlt || `Screenshot of ${project.title}`)}"`,
                 `                width="${screenshot.width}"`,
                 `                height="${screenshot.height}"`,
                 `                decoding="async"`,
@@ -501,14 +506,14 @@ const renderProjectDetail = (project) => {
             ] : []),
             `        </figure>`,
         ] : []),
-        tryButton.map((row) => `    ${row}`),
-        `        <p class="project-detail__status" role="status" data-project-detail-status></p>`,
+        project.embed ? `        <p class="project-detail__status" role="status" data-project-detail-status></p>` : null,
         `    </div>`,
         `</div>`,
     ];
 
     const aside = [
         ...stage.flat().filter((row) => row !== null),
+        ...tryButton.map((row) => row.slice(4)),
         ...(detail.stack
             ? detailSection(
                   "stack",

@@ -233,7 +233,7 @@
                 <p>- [Precortex](https://www.pre-cortex.com/) · A task planner with an AI assistant that suggests priorities and breaks work into smaller steps.</p>
                 <p>- [Agent Newsletter](https://github.com/mjkang-estrella/agent-newsletter) · A daily feed that tells AI agents about new tools and techniques.</p>
                 <p>- [Folio](https://folio-subscription-manager.vercel.app/) · A subscription agent that compares what you pay with how much you use each service before it renews.</p>
-                <p>- [Reader](https://reader.mj-kang.com/) · A personal reader for feeds, newsletters, saved articles, highlights, and books.</p>
+                <p>- [Reader](https://reader.mj-kang.com/) · Daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books.</p>
                 <p>- [Resume OS](https://resume-os.com/) · An interactive resume that answers questions about my background.</p>
                 <p>- [Conditioned](https://ardent-footer-45845870.figma.site/) · Analyzes CrossFit workouts to show training balance and gaps.</p>
                 <p>- [Reflect (iOS)](https://testflight.apple.com/join/2ctpxzhd) · An iOS voice journal that analyzes the sentiment of each entry.</p>
@@ -924,7 +924,7 @@
                     </span>
                     <div class="project-info">
                         <h3 class="project-title">Reader</h3>
-                        <p class="project-desc">A personal reader for feeds, newsletters, saved articles, highlights, and books.</p>
+                        <p class="project-desc">Daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books.</p>
                         <span class="project-link">Explore</span>
                     </div>
                 </a>
@@ -1265,6 +1265,7 @@
                 >
                     Close <span aria-hidden="true">×</span>
                 </button>
+                <span id="project-detail-new-tab" hidden>Opens in a new tab.</span>
                 <div class="project-detail__body" data-project-detail-body></div>
             </div>
         </dialog>
@@ -1282,7 +1283,7 @@
                             <button class="project-detail__tool" type="button" data-project-detail-restart>Restart</button>
                             <button class="project-detail__tool" type="button" data-project-detail-exit>Exit demo</button>
                         </span>
-                        <a class="project-detail__open" href="https://akashic.computer/" target="_blank" rel="noopener noreferrer">Open full site <span aria-hidden="true">↗</span></a>
+                        <a class="project-detail__open" href="https://akashic.computer/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open full site <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1304,13 +1305,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -1322,8 +1323,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://akashic.computer/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/akashic-computer" target="_blank" rel="noopener noreferrer" aria-label="Akashic Computer source on GitHub" title="Akashic Computer source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://akashic.computer/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Launch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/akashic-computer" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Akashic Computer source on GitHub" title="Akashic Computer source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Akashic Computer">
@@ -1364,7 +1365,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">blog.mj-kang.com/my-ai-homelab</span>
-                        <a class="project-detail__open" href="https://blog.mj-kang.com/my-ai-homelab/" target="_blank" rel="noopener noreferrer">Read <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1386,7 +1386,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -1400,8 +1399,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://blog.mj-kang.com/my-ai-homelab/" target="_blank" rel="noopener noreferrer">Read <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/glm53-full-exl3-tp3" target="_blank" rel="noopener noreferrer" aria-label="GLM-5.3 on DGX Sparks (repo) on GitHub" title="GLM-5.3 on DGX Sparks (repo) on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://blog.mj-kang.com/my-ai-homelab/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Read <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/glm53-full-exl3-tp3" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="GLM-5.3 on DGX Sparks (repo) on GitHub" title="GLM-5.3 on DGX Sparks (repo) on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Personal AI Lab">
@@ -1442,7 +1441,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">github.com/mjkang-estrella/poincare-lean</span>
-                        <a class="project-detail__open" href="https://github.com/mjkang-estrella/poincare-lean" target="_blank" rel="noopener noreferrer">View Repo <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1464,7 +1462,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -1480,7 +1477,7 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://github.com/mjkang-estrella/poincare-lean" target="_blank" rel="noopener noreferrer">View Repo <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__cta" href="https://github.com/mjkang-estrella/poincare-lean" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">View Repo <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Poincaré Lean">
@@ -1525,7 +1522,7 @@
                         <span class="project-detail__tools" data-project-detail-tools hidden>
                             <button class="project-detail__tool" type="button" data-project-detail-restart>Restart</button>
                         </span>
-                        <a class="project-detail__open" href="https://drive.google.com/file/d/1v3rAq66T40dje1TkuuASHaEHmZAyQG2n/preview" target="_blank" rel="noopener noreferrer">Open video <span aria-hidden="true">↗</span></a>
+                        <a class="project-detail__open" href="https://drive.google.com/file/d/1v3rAq66T40dje1TkuuASHaEHmZAyQG2n/preview" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open video <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
@@ -1545,8 +1542,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://jobswitch-sooty.vercel.app/" target="_blank" rel="noopener noreferrer">Open JobSwitch <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/personal-agent-hackathon" target="_blank" rel="noopener noreferrer" aria-label="JobSwitch source on GitHub" title="JobSwitch source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://jobswitch-sooty.vercel.app/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open JobSwitch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/personal-agent-hackathon" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="JobSwitch source on GitHub" title="JobSwitch source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About JobSwitch">
@@ -1587,7 +1584,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">mj-kang.com/soma-context</span>
-                        <a class="project-detail__open" href="https://mj-kang.com/soma-context/" target="_blank" rel="noopener noreferrer">View demo report <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1609,7 +1605,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -1625,8 +1620,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://mj-kang.com/soma-context/" target="_blank" rel="noopener noreferrer">View demo report <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/soma-context" target="_blank" rel="noopener noreferrer" aria-label="Soma source on GitHub" title="Soma source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://mj-kang.com/soma-context/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">View demo report <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/soma-context" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Soma source on GitHub" title="Soma source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Soma">
@@ -1667,7 +1662,7 @@
                             <button class="project-detail__tool" type="button" data-project-detail-restart>Restart</button>
                             <button class="project-detail__tool" type="button" data-project-detail-exit>Exit demo</button>
                         </span>
-                        <a class="project-detail__open" href="https://prism.mj-kang.com/" target="_blank" rel="noopener noreferrer">Open full site <span aria-hidden="true">↗</span></a>
+                        <a class="project-detail__open" href="https://prism.mj-kang.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open full site <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1689,15 +1684,15 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://prism.mj-kang.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__cta" href="https://prism.mj-kang.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Launch <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Prism">
@@ -1732,7 +1727,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">cwi.mj-kang.com</span>
-                        <a class="project-detail__open" href="https://cwi.mj-kang.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1754,7 +1748,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -1767,8 +1760,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://cwi.mj-kang.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/caption-with-intention" target="_blank" rel="noopener noreferrer" aria-label="Caption With Intent source on GitHub" title="Caption With Intent source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://cwi.mj-kang.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Launch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/caption-with-intention" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Caption With Intent source on GitHub" title="Caption With Intent source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Caption With Intent">
@@ -1808,7 +1801,7 @@
                             <button class="project-detail__tool" type="button" data-project-detail-restart>Restart</button>
                             <button class="project-detail__tool" type="button" data-project-detail-exit>Exit demo</button>
                         </span>
-                        <a class="project-detail__open" href="https://www.pre-cortex.com/?demo=1" target="_blank" rel="noopener noreferrer">Open full site <span aria-hidden="true">↗</span></a>
+                        <a class="project-detail__open" href="https://www.pre-cortex.com/?demo=1" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open full site <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1830,13 +1823,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -1850,8 +1843,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://www.pre-cortex.com/" target="_blank" rel="noopener noreferrer">Open <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/precortex" target="_blank" rel="noopener noreferrer" aria-label="Precortex source on GitHub" title="Precortex source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://www.pre-cortex.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/precortex" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Precortex source on GitHub" title="Precortex source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Precortex">
@@ -1892,7 +1885,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">github.com/mjkang-estrella/agent-newsletter</span>
-                        <a class="project-detail__open" href="https://github.com/mjkang-estrella/agent-newsletter" target="_blank" rel="noopener noreferrer">View Repo <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1914,7 +1906,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -1928,8 +1919,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://github.com/mjkang-estrella/agent-newsletter" target="_blank" rel="noopener noreferrer">View Repo <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary" href="https://agent-news.mj-kang.com/" target="_blank" rel="noopener noreferrer">Live API <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__cta" href="https://github.com/mjkang-estrella/agent-newsletter" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">View Repo <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary" href="https://agent-news.mj-kang.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Live API <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Agent Newsletter">
@@ -1966,7 +1957,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">folio-subscription-manager.vercel.app</span>
-                        <a class="project-detail__open" href="https://folio-subscription-manager.vercel.app/" target="_blank" rel="noopener noreferrer">Open Folio <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -1988,7 +1978,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -2005,8 +1994,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://folio-subscription-manager.vercel.app/" target="_blank" rel="noopener noreferrer">Open Folio <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/subscription-manager" target="_blank" rel="noopener noreferrer" aria-label="Folio source on GitHub" title="Folio source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://folio-subscription-manager.vercel.app/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open Folio <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/subscription-manager" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Folio source on GitHub" title="Folio source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Folio">
@@ -2041,13 +2030,12 @@
         <template data-project-detail="reader">
             <header class="project-detail__header">
                 <h2 class="project-detail__title" data-project-detail-title>Reader</h2>
-                <p class="project-detail__summary">A personal reader for feeds, newsletters, saved articles, highlights, and books.</p>
+                <p class="project-detail__summary">Daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books.</p>
             </header>
             <div class="project-detail__aside">
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">reader.mj-kang.com</span>
-                        <a class="project-detail__open" href="https://reader.mj-kang.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -2063,13 +2051,12 @@
                             <img
                                 class="project-detail__image project-detail__image--detail project-detail__image--screenshot"
                                 src="images/projects/reader-screenshot.jpg"
-                                alt="Screenshot of Reader"
+                                alt="Daily Digest with a date selected in the calendar and the corresponding newsletter summary beside it."
                                 width="1440"
                                 height="900"
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -2079,7 +2066,7 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://reader.mj-kang.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__cta" href="https://reader.mj-kang.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Open Reader <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Reader">
@@ -2090,7 +2077,7 @@
                 <section class="project-detail__section" data-detail-field="features">
                     <h3 class="project-detail__heading">Details</h3>
                     <ul class="project-detail__list">
-                        <li>The Today view builds a daily digest of feed articles that you can browse by date on a calendar.</li>
+                        <li>The Daily Digest groups feed articles and newsletters by date, with a calendar for browsing past editions.</li>
                         <li>Feeds sync every hour through Convex. Newsletters arrive at a dedicated email address, and you can paste in any article URL.</li>
                         <li>Separate views hold saved articles, clipped pages, YouTube videos, and books split into sections with reading progress.</li>
                         <li>An inspector pane summarizes the open article and shows its highlights and a link to the original.</li>
@@ -2099,8 +2086,8 @@
                 <section class="project-detail__section" data-detail-field="tryThis">
                     <h3 class="project-detail__heading">How to try it</h3>
                     <ol class="project-detail__steps">
-                        <li>Open All Articles to browse recent items from feeds and newsletters.</li>
-                        <li>Open Books to see a book split into sections with reading progress.</li>
+                        <li>Choose Today, which is the calendar icon, then pick a date in the Daily Digest.</li>
+                        <li>Open All Articles and select an item from a feed or newsletter.</li>
                     </ol>
                 </section>
             </div>
@@ -2114,7 +2101,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">resume-os.com</span>
-                        <a class="project-detail__open" href="https://resume-os.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -2136,7 +2122,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -2153,8 +2138,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://resume-os.com/" target="_blank" rel="noopener noreferrer">Launch <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/interactive-resume" target="_blank" rel="noopener noreferrer" aria-label="Resume OS source on GitHub" title="Resume OS source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://resume-os.com/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">Launch <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/interactive-resume" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Resume OS source on GitHub" title="Resume OS source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Resume OS">
@@ -2193,7 +2178,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">ardent-footer-45845870.figma.site</span>
-                        <a class="project-detail__open" href="https://ardent-footer-45845870.figma.site/" target="_blank" rel="noopener noreferrer">View Case <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -2215,7 +2199,6 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
@@ -2231,8 +2214,8 @@
                     </ul>
                 </section>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://ardent-footer-45845870.figma.site/" target="_blank" rel="noopener noreferrer">View Case <span aria-hidden="true">↗</span></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/CrossFit-WOD-Prototype" target="_blank" rel="noopener noreferrer" aria-label="Conditioned source on GitHub" title="Conditioned source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__cta" href="https://ardent-footer-45845870.figma.site/" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">View Case <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/CrossFit-WOD-Prototype" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Conditioned source on GitHub" title="Conditioned source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Conditioned">
@@ -2272,7 +2255,6 @@
                 <div class="project-detail__stage">
                     <div class="project-detail__toolbar">
                         <span class="project-detail__address" translate="no">testflight.apple.com/join/2ctpxzhd</span>
-                        <a class="project-detail__open" href="https://testflight.apple.com/join/2ctpxzhd" target="_blank" rel="noopener noreferrer">TestFlight <span aria-hidden="true">↗</span></a>
                     </div>
                     <div class="project-detail__viewport">
                         <figure class="project-detail__media" data-project-detail-media>
@@ -2285,11 +2267,10 @@
                                 decoding="async"
                             />
                         </figure>
-                        <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
                 <div class="project-detail__actions">
-                    <a class="project-detail__cta" href="https://testflight.apple.com/join/2ctpxzhd" target="_blank" rel="noopener noreferrer">TestFlight <span aria-hidden="true">↗</span></a>
+                    <a class="project-detail__cta" href="https://testflight.apple.com/join/2ctpxzhd" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab">TestFlight <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Reflect (iOS)">
@@ -2334,13 +2315,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -2351,7 +2332,7 @@
                 </section>
                 <div class="project-detail__actions">
                     <a class="project-detail__cta" href="/jagyeokru/">Open</a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/jagyeokru" target="_blank" rel="noopener noreferrer" aria-label="자격루 (Jagyeokru) source on GitHub" title="자격루 (Jagyeokru) source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/jagyeokru" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="자격루 (Jagyeokru) source on GitHub" title="자격루 (Jagyeokru) source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About 자격루 (Jagyeokru)">
@@ -2414,13 +2395,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -2431,7 +2412,7 @@
                 </section>
                 <div class="project-detail__actions">
                     <a class="project-detail__cta" href="/three-body-problem-simulation/">Open</a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/three-body-problem-simulation" target="_blank" rel="noopener noreferrer" aria-label="Three Body Simulator source on GitHub" title="Three Body Simulator source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/three-body-problem-simulation" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Three Body Simulator source on GitHub" title="Three Body Simulator source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Three Body Simulator">
@@ -2494,13 +2475,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -2511,8 +2492,8 @@
                 </section>
                 <div class="project-detail__actions">
                     <a class="project-detail__cta" href="/block-fighter/">Play</a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/block-fighter" target="_blank" rel="noopener noreferrer" aria-label="Block Fighter source on GitHub" title="Block Fighter source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/vnglst/pong-wars" target="_blank" rel="noopener noreferrer" aria-label="Inspired by Pong Wars on GitHub" title="Inspired by Pong Wars on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/block-fighter" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Block Fighter source on GitHub" title="Block Fighter source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/vnglst/pong-wars" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Inspired by Pong Wars on GitHub" title="Inspired by Pong Wars on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Block Fighter">
@@ -2575,13 +2556,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -2593,7 +2574,7 @@
                 </section>
                 <div class="project-detail__actions">
                     <a class="project-detail__cta" href="/jeonse/">Open</a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/jeonse" target="_blank" rel="noopener noreferrer" aria-label="Rent Calculator source on GitHub" title="Rent Calculator source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/jeonse" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Rent Calculator source on GitHub" title="Rent Calculator source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Rent Calculator">
@@ -2655,13 +2636,13 @@
                                 decoding="async"
                             />
                         </figure>
-                        <button class="project-detail__try" type="button" data-project-detail-try>
-                            <span class="project-detail__try-icon" aria-hidden="true"></span>
-                            Try it here
-                        </button>
                         <p class="project-detail__status" role="status" data-project-detail-status></p>
                     </div>
                 </div>
+                <button class="project-detail__try" type="button" data-project-detail-try>
+                    <span class="project-detail__try-icon" aria-hidden="true"></span>
+                    Try it here
+                </button>
                 <section class="project-detail__section project-detail__section--stack" data-detail-field="stack">
                     <h3 class="project-detail__heading">Built with</h3>
                     <ul class="project-detail__stack">
@@ -2672,7 +2653,7 @@
                 </section>
                 <div class="project-detail__actions">
                     <a class="project-detail__cta" href="/retirement-calculator/">Open</a>
-                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/retirement-calculator" target="_blank" rel="noopener noreferrer" aria-label="Retirement Projector source on GitHub" title="Retirement Projector source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
+                    <a class="project-detail__secondary project-detail__github" href="https://github.com/mjkang-estrella/mjkang-estrella.github.io/tree/main/retirement-calculator" target="_blank" rel="noopener noreferrer" aria-describedby="project-detail-new-tab" aria-label="Retirement Projector source on GitHub" title="Retirement Projector source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg></a>
                 </div>
             </div>
             <div class="project-detail__narrative" role="region" tabindex="0" aria-label="About Retirement Projector">
@@ -2731,7 +2712,8 @@
             </section>
         </div>
         <script defer src="js/homepage.js?v=20261202-detail-layout"></script>
-        <script defer src="js/project-detail.js?v=20261014-playground"></script>
+        <script type="module" src="js/thumbnail-drawing.js"></script>
+        <script defer src="js/project-detail.js?v=20261201-reader-preview"></script>
         <script defer src="js/ask-ai.js"></script>
     </body>
 </html>

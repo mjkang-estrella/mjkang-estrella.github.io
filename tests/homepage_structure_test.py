@@ -530,7 +530,8 @@ def test_referenced_assets_exist_on_disk() -> None:
     assert parser.scripts == [
         "/js/analytics.js?v=20261007-jagyeokru",
         "js/homepage.js?v=20261202-detail-layout",
-        "js/project-detail.js?v=20261014-playground",
+        "js/thumbnail-drawing.js",
+        "js/project-detail.js?v=20261201-reader-preview",
         "js/ask-ai.js",
     ]
     for stylesheet in parser.stylesheets:
@@ -596,7 +597,11 @@ def test_llms_txt() -> None:
     assert "# MJ Kang" in llms_text
     assert "[Machine view](https://mj-kang.com/?view=machine)" in llms_text
     assert "[Caption With Intent](https://cwi.mj-kang.com/)" in llms_text
-    assert "[Reader](https://reader.mj-kang.com/)" in llms_text
+    projects = json.loads(PORTFOLIO_JSON.read_text(encoding="utf-8"))["projects"]
+    reader = next(project for project in projects if project["id"] == "reader")
+    description = reader["description"].removesuffix(".")
+    summary = description[0].lower() + description[1:]
+    assert f"- [Reader]({reader['href']}): {summary}" in llms_text.splitlines()
     assert "https://mj-kang.com/retirement-calculator/" in llms_text
     assert "https://mj-kang.com/jagyeokru/" in llms_text
 

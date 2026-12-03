@@ -530,9 +530,9 @@
     {
       "id": "reader",
       "title": "Reader",
-      "description": "A personal reader for feeds, newsletters, saved articles, highlights, and books.",
+      "description": "Daily digest and library for RSS feeds, newsletters, web clips, YouTube videos, and books.",
       "href": "https://reader.mj-kang.com/",
-      "cta": "Launch",
+      "cta": "Open Reader",
       "kind": "product",
       "domain": "reading workflow",
       "status": "live",
@@ -541,14 +541,14 @@
       "detail": {
         "pitch": "Reader puts RSS feeds, emailed newsletters, saved web pages, YouTube videos, and books in one library. It builds a daily digest, and an inspector pane summarizes the article you have open.",
         "features": [
-          "The Today view builds a daily digest of feed articles that you can browse by date on a calendar.",
+          "The Daily Digest groups feed articles and newsletters by date, with a calendar for browsing past editions.",
           "Feeds sync every hour through Convex. Newsletters arrive at a dedicated email address, and you can paste in any article URL.",
           "Separate views hold saved articles, clipped pages, YouTube videos, and books split into sections with reading progress.",
           "An inspector pane summarizes the open article and shows its highlights and a link to the original."
         ],
         "tryThis": [
-          "Open All Articles to browse recent items from feeds and newsletters.",
-          "Open Books to see a book split into sections with reading progress."
+          "Choose Today, which is the calendar icon, then pick a date in the Daily Digest.",
+          "Open All Articles and select an item from a feed or newsletter."
         ],
         "stack": [
           "Convex"
@@ -558,7 +558,8 @@
           "https://reader.mj-kang.com/api/config"
         ]
       },
-      "screenshot": "images/projects/reader-screenshot.jpg"
+      "screenshot": "images/projects/reader-screenshot.jpg",
+      "screenshotAlt": "Daily Digest with a date selected in the calendar and the corresponding newsletter summary beside it."
     },
     {
       "id": "resume-os",
