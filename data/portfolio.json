@@ -6,6 +6,27 @@
   },
   "builderProjects": [
     {
+      "group": "Agents & MCP",
+      "title": "liner-claude-plugin",
+      "description": "A Claude plugin for Liner's OAuth-secured remote MCP server.",
+      "stack": "MCP",
+      "href": "https://github.com/mjkang-estrella/liner-claude-plugin"
+    },
+    {
+      "group": "Agents & MCP",
+      "title": "Relay",
+      "description": "Introduces people through the agents they already use, with an MCP server.",
+      "stack": "TypeScript, Next.js, Convex",
+      "href": "https://github.com/mjkang-estrella/search-agent-hackathon"
+    },
+    {
+      "group": "Agents & MCP",
+      "title": "n8n-nodes-liner",
+      "description": "Use Liner search, quick answer, AI Search, and Deep Research APIs in n8n workflows.",
+      "stack": "TypeScript, n8n",
+      "href": "https://github.com/mjkang-estrella/n8n-nodes-liner"
+    },
+    {
       "group": "Inference & infra",
       "title": "Homelab",
       "description": "DGX Spark homelab for inference-engineering experiments.",
@@ -32,25 +53,25 @@
       "href": "https://github.com/mjkang-estrella/searchless-baduk"
     },
     {
-      "group": "Agents & MCP",
-      "title": "liner-claude-plugin",
-      "description": "A Claude plugin for Liner's OAuth-secured remote MCP server.",
-      "stack": "MCP",
-      "href": "https://github.com/mjkang-estrella/liner-claude-plugin"
+      "group": "Evals",
+      "title": "search-bench",
+      "description": "Quick Answer benchmarks, including FreshQA and SimpleQA runs.",
+      "stack": "Python",
+      "href": "https://github.com/mjkang-estrella/search-bench"
     },
     {
-      "group": "Agents & MCP",
-      "title": "Relay",
-      "description": "Introduces people through the agents they already use, with an MCP server.",
+      "group": "Evals",
+      "title": "company-researcher",
+      "description": "A small Next.js app for generating company research briefs for job outreach, using the Exa search API.",
       "stack": "TypeScript, Next.js, Convex",
-      "href": "https://github.com/mjkang-estrella/search-agent-hackathon"
+      "href": "https://github.com/mjkang-estrella/company-researcher"
     },
     {
-      "group": "Agents & MCP",
-      "title": "n8n-nodes-liner",
-      "description": "Use Liner search, quick answer, AI Search, and Deep Research APIs in n8n workflows.",
-      "stack": "TypeScript, n8n",
-      "href": "https://github.com/mjkang-estrella/n8n-nodes-liner"
+      "group": "Evals",
+      "title": "physical-ai-signal-desk",
+      "description": "Finds recent physical-AI developments and turns them into a sourced research inbox.",
+      "stack": "TypeScript, Next.js, Convex, Firecrawl",
+      "href": "https://github.com/mjkang-estrella/physical-ai-signal-desk"
     },
     {
       "group": "Apps",
@@ -78,27 +99,6 @@
       "description": "An iOS AI journaling app for text or voice, with optional AI nudges and a daily summary.",
       "stack": "Swift, SwiftUI, Supabase",
       "href": "https://github.com/mjkang-estrella/reflect"
-    },
-    {
-      "group": "Evals",
-      "title": "search-bench",
-      "description": "Quick Answer benchmarks, including FreshQA and SimpleQA runs.",
-      "stack": "Python",
-      "href": "https://github.com/mjkang-estrella/search-bench"
-    },
-    {
-      "group": "Evals",
-      "title": "company-researcher",
-      "description": "A small Next.js app for generating company research briefs for job outreach, using the Exa search API.",
-      "stack": "TypeScript, Next.js, Convex",
-      "href": "https://github.com/mjkang-estrella/company-researcher"
-    },
-    {
-      "group": "Evals",
-      "title": "physical-ai-signal-desk",
-      "description": "Finds recent physical-AI developments and turns them into a sourced research inbox.",
-      "stack": "TypeScript, Next.js, Convex, Firecrawl",
-      "href": "https://github.com/mjkang-estrella/physical-ai-signal-desk"
     }
   ],
   "timeline": [

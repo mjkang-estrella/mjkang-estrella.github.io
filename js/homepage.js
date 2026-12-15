@@ -421,7 +421,7 @@
             ...(profileFacts.location
                 ? [`- Location: ${profileFacts.location}`]
                 : []),
-            "- Focus: LLM agents, MCP tools, and inference infrastructure",
+            "- Focus: growth, AI agents, and LLM inference",
             `- Contact: ${getContactEmail()}`,
             "",
             "## Lean formalization",

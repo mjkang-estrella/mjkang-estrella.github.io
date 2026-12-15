@@ -9,7 +9,7 @@
     const promptField = widget.querySelector(".ask-ai__prompt");
     const links = widget.querySelectorAll("[data-ai-provider]");
     const prompt = [
-        "Tell me about MJ Kang, a technical PM who builds LLM agents, MCP tools and inference infrastructure.",
+        "Tell me about MJ Kang, an AI Product Manager. Lead with his growth work, including API growth at Liner and growth at Toss Bank, then his work with agents and LLM inference.",
         "Start by reading his public portfolio summary at https://mj-kang.com/llms.txt and his website at https://mj-kang.com/.",
         "Use these additional public sources when useful: https://github.com/mjkang-estrella, https://blog.mj-kang.com/, and https://www.linkedin.com/in/mj-kang-product/.",
         "Give a balanced introduction to his product management experience and his hands-on AI projects, with concrete examples from both.",

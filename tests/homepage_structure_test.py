@@ -346,7 +346,7 @@ def test_document_structure() -> None:
     parser, _ = parse_homepage()
 
     assert parser.title_text.strip() == (
-        "MJ Kang | Technical PM who builds LLM agents, MCP tools and inference infrastructure"
+        "MJ Kang | AI Product Manager — Growth, Agents, LLM Inference"
     )
     assert parser.main_ids == ["main-content"]
     assert "MJ Kang" in parser.heading_text
@@ -488,8 +488,8 @@ def test_head_metadata() -> None:
     parser, html = parse_homepage()
 
     description = (
-        "Technical PM who builds LLM agents, MCP tools and inference infrastructure. "
-        "KAIST CS. Haas MBA."
+        "AI Product Manager — Growth • Agents • LLM Inference. "
+        "Berkeley Haas MBA • KAIST CS."
     )
     assert parser.meta["description"] == description
     assert len(description) <= 160
@@ -536,11 +536,11 @@ def test_structured_data_parses() -> None:
     data = json.loads(parser.structured_data_blocks[0])
     assert data["@type"] == "Person"
     assert data["name"] == "MJ Kang"
-    assert data["jobTitle"] == "Technical Product Manager"
+    assert data["jobTitle"] == "AI Product Manager"
     assert data["knowsAbout"] == [
-        "LLM agents",
-        "MCP tools",
-        "Inference infrastructure",
+        "Growth",
+        "AI agents",
+        "LLM inference",
     ]
     assert data["url"] == "https://mj-kang.com/"
     assert data["sameAs"] == [
