@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -41,7 +42,13 @@ VOID_ELEMENTS = {
     "wbr",
 }
 
-SOCIAL_HOSTS = {"www.linkedin.com", "x.com", "github.com", "blog.mj-kang.com"}
+SOCIAL_HOSTS = {
+    "www.linkedin.com",
+    "x.com",
+    "github.com",
+    "blog.mj-kang.com",
+    "huggingface.co",
+}
 FRAME_BLOCKED_HOSTS = {"github.com", "testflight.apple.com", "apps.apple.com"}
 
 
@@ -338,7 +345,9 @@ def assert_local_asset_exists(reference: str) -> None:
 def test_document_structure() -> None:
     parser, _ = parse_homepage()
 
-    assert parser.title_text.strip() == "MJ Kang | Product Manager"
+    assert parser.title_text.strip() == (
+        "MJ Kang | AI Product Manager — Growth, Agents, LLM Inference"
+    )
     assert parser.main_ids == ["main-content"]
     assert "MJ Kang" in parser.heading_text
     assert "History" in parser.heading_text
@@ -452,7 +461,7 @@ def test_view_toggle_initial_accessibility_state() -> None:
 def test_footer_social_links() -> None:
     parser, _ = parse_homepage()
 
-    assert len(parser.social_hosts) == 4
+    assert len(parser.social_hosts) == 5
     assert set(parser.social_hosts) == SOCIAL_HOSTS
 
 
@@ -478,12 +487,20 @@ def test_profile_social_links() -> None:
 def test_head_metadata() -> None:
     parser, html = parse_homepage()
 
-    assert parser.meta["description"].startswith("MJ Kang is a Bay Area")
+    description = (
+        "AI Product Manager — Growth • Agents • LLM Inference. "
+        "Berkeley Haas MBA • KAIST CS."
+    )
+    assert parser.meta["description"] == description
+    assert len(description) <= 160
     assert parser.meta["robots"].startswith("index,follow")
     assert parser.links["canonical"] == "https://mj-kang.com/"
-    assert parser.meta["og:title"] == "MJ Kang | Product Manager"
+    assert parser.meta["og:type"] == "website"
+    assert parser.meta["og:title"] == parser.title_text.strip()
     assert parser.meta["og:url"] == "https://mj-kang.com/"
-    assert parser.meta["og:description"].startswith("MJ Kang is a Bay Area")
+    assert parser.meta["og:description"] == description
+    assert parser.meta["twitter:title"] == parser.meta["og:title"]
+    assert parser.meta["twitter:description"] == description
     assert (
         parser.meta["og:image"]
         == "https://mj-kang.com/images/profile/mj-profile-og.jpg"
@@ -519,8 +536,20 @@ def test_structured_data_parses() -> None:
     data = json.loads(parser.structured_data_blocks[0])
     assert data["@type"] == "Person"
     assert data["name"] == "MJ Kang"
+    assert data["jobTitle"] == "AI Product Manager"
+    assert data["knowsAbout"] == [
+        "Growth",
+        "AI agents",
+        "LLM inference",
+    ]
     assert data["url"] == "https://mj-kang.com/"
-    assert data["image"].startswith("https://mj-kang.com/images/profile/")
+    assert data["sameAs"] == [
+        "https://github.com/mjkang-estrella",
+        "https://www.linkedin.com/in/mj-kang-product/",
+        "https://blog.mj-kang.com/",
+        "https://huggingface.co/mj-kang",
+        "https://lefttosolve.com/a/mjkang-estrella",
+    ]
 
 
 def test_referenced_assets_exist_on_disk() -> None:
@@ -633,6 +662,148 @@ def test_agent_skills_digest() -> None:
     assert skill["type"] == "skill-md"
     assert skill["url"] == "/.well-known/agent-skills/site-navigation/SKILL.md"
     assert skill["digest"] == f"sha256:{digest}"
+
+
+class VisibleTextParser(HTMLParser):
+    """Text a reader sees on first paint: not scripts, templates, or the hidden machine view."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr = dict(attrs)
+        classes = set((attr.get("class") or "").split())
+        if tag == "br" and not self.hidden:
+            self.parts.append("\n")
+        if tag in VOID_ELEMENTS:
+            return
+        hide = (
+            tag in {"script", "style", "template", "svg"}
+            or "machine-document" in classes
+            or "data-machine" in attr
+        )
+        if hide or self.hidden:
+            self.hidden += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in VOID_ELEMENTS:
+            return
+        if self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self.hidden:
+            self.parts.append(data)
+
+
+# Phrases from the rewrite brief that are allowed to contain a number.
+ALLOWED_NUMBER_PHRASES = [
+    "3x landing-to-paid",
+    "first 1,000 active API users",
+    "1,200 accounts researched with AI",
+    "$400K qualified ARR pipeline",
+    "Challenge Account 300K+ MAU",
+    "70%+ week-1 retention",
+    "pricing redesign saving $4.3M a year",
+    "2.1M+ new accounts",
+    "100M+ link shares in 72h",
+    "+15% acquisition conversion",
+    "moderation accuracy +30%",
+    "review latency -50%",
+    "May-Aug 2026",
+    "About 5 years of PM",
+    "May 2027",
+    "Left to Solve #18 of 500 as of Dec 15, 2026",
+    "2023—2025",
+    "2020—2023",
+    "2016—2022",
+    "© 2026",
+]
+
+NUMBER_RE = re.compile(
+    r"\$\d+(?:\.\d+)?[KMB]?"
+    r"|[+-]\d+(?:\.\d+)?%"
+    r"|\d{1,3}(?:,\d{3})+(?:\.\d+)?"
+    r"|\d+(?:\.\d+)?%\+?"
+    r"|\d+(?:\.\d+)?[KMB]\+?"
+    r"|\d+x\b"
+    r"|\d+h\b"
+    r"|#\d+"
+    r"|\b\d+(?:\.\d+)?\b"
+)
+
+REQUIRED_HREFS = [
+    "https://github.com/mjkang-estrella/glm53-full-exl3-tp3",
+    "https://huggingface.co/mj-kang",
+    "https://github.com/mjkang-estrella/searchless-baduk",
+    "https://github.com/mjkang-estrella/liner-claude-plugin",
+    "https://github.com/mjkang-estrella/search-agent-hackathon",
+    "https://github.com/mjkang-estrella/n8n-nodes-liner",
+    "https://github.com/mjkang-estrella/AgentCompany",
+    "https://reader.mj-kang.com/",
+    "https://github.com/mjkang-estrella/akashic-computer",
+    "https://github.com/mjkang-estrella/reflect",
+    "https://github.com/mjkang-estrella/search-bench",
+    "https://github.com/mjkang-estrella/company-researcher",
+    "https://github.com/mjkang-estrella/physical-ai-signal-desk",
+    "https://lefttosolve.com/a/mjkang-estrella",
+    "https://github.com/mjkang-estrella",
+    "https://www.linkedin.com/in/mj-kang-product/",
+    "https://blog.mj-kang.com/",
+]
+
+
+def visible_homepage_text() -> str:
+    parser = VisibleTextParser()
+    parser.feed(INDEX_HTML.read_text(encoding="utf-8"))
+    return re.sub(r"\s+", " ", "".join(parser.parts)).strip()
+
+
+def test_rendered_homepage_numbers_and_links() -> None:
+    text = visible_homepage_text()
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    covered: list[str] = []
+    uncovered: list[str] = []
+
+    for match in NUMBER_RE.finditer(text):
+        token = match.group(0)
+        phrase = next(
+            (
+                candidate
+                for candidate in ALLOWED_NUMBER_PHRASES
+                if candidate in text
+                and text.find(candidate) <= match.start()
+                and match.end() <= text.find(candidate) + len(candidate)
+            ),
+            None,
+        )
+        # A phrase can occur more than once. Accept the token when any occurrence covers it.
+        if phrase is None:
+            for candidate in ALLOWED_NUMBER_PHRASES:
+                start = 0
+                while True:
+                    found = text.find(candidate, start)
+                    if found == -1:
+                        break
+                    if found <= match.start() and match.end() <= found + len(candidate):
+                        phrase = candidate
+                        break
+                    start = found + 1
+                if phrase:
+                    break
+        line = f"{token} <= {phrase or 'NOT IN ALLOWED PHRASES'}"
+        print(f"number: {line}")
+        (covered if phrase else uncovered).append(line)
+
+    assert not uncovered, uncovered
+    for phrase in ALLOWED_NUMBER_PHRASES:
+        assert phrase in text, phrase
+        print(f"phrase: {phrase}")
+    for href in REQUIRED_HREFS:
+        assert f'href="{href}"' in html, href
+        print(f"href: {href}")
 
 
 def main() -> None:

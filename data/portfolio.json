@@ -1,61 +1,157 @@
 {
   "$comment": "Single source of truth for the Selected Works grid, the Playground list, the History timeline, and their machine-readable blocks in index.html. Run `npm run build` after editing.",
+  "lean": {
+    "label": "Left to Solve #18 of 500 as of Dec 15, 2026",
+    "href": "https://lefttosolve.com/a/mjkang-estrella"
+  },
+  "builderProjects": [
+    {
+      "group": "Agents & MCP",
+      "title": "liner-claude-plugin",
+      "description": "A Claude plugin for Liner's OAuth-secured remote MCP server.",
+      "stack": "MCP",
+      "href": "https://github.com/mjkang-estrella/liner-claude-plugin"
+    },
+    {
+      "group": "Agents & MCP",
+      "title": "Relay",
+      "description": "Introduces people through the agents they already use, with an MCP server.",
+      "stack": "TypeScript, Next.js, Convex",
+      "href": "https://github.com/mjkang-estrella/search-agent-hackathon"
+    },
+    {
+      "group": "Agents & MCP",
+      "title": "n8n-nodes-liner",
+      "description": "Use Liner search, quick answer, AI Search, and Deep Research APIs in n8n workflows.",
+      "stack": "TypeScript, n8n",
+      "href": "https://github.com/mjkang-estrella/n8n-nodes-liner"
+    },
+    {
+      "group": "Inference & infra",
+      "title": "Homelab",
+      "description": "DGX Spark homelab for inference-engineering experiments.",
+      "stack": "NVIDIA DGX Spark"
+    },
+    {
+      "group": "Inference & infra",
+      "title": "glm53-full-exl3-tp3",
+      "description": "EXL3 tensor-parallel inference across three DGX Sparks.",
+      "stack": "Python, EXL3",
+      "href": "https://github.com/mjkang-estrella/glm53-full-exl3-tp3",
+      "links": [
+        {
+          "label": "Hugging Face",
+          "href": "https://huggingface.co/mj-kang"
+        }
+      ]
+    },
+    {
+      "group": "Inference & infra",
+      "title": "searchless-baduk",
+      "description": "A transformer that plays Go with one network evaluation per move and no tree search, trained on an NVIDIA GB10 (DGX Spark).",
+      "stack": "Python, PyTorch, KataGo",
+      "href": "https://github.com/mjkang-estrella/searchless-baduk"
+    },
+    {
+      "group": "Evals",
+      "title": "search-bench",
+      "description": "Quick Answer benchmarks, including FreshQA and SimpleQA runs.",
+      "stack": "Python",
+      "href": "https://github.com/mjkang-estrella/search-bench"
+    },
+    {
+      "group": "Evals",
+      "title": "company-researcher",
+      "description": "A small Next.js app for generating company research briefs for job outreach, using the Exa search API.",
+      "stack": "TypeScript, Next.js, Convex",
+      "href": "https://github.com/mjkang-estrella/company-researcher"
+    },
+    {
+      "group": "Evals",
+      "title": "physical-ai-signal-desk",
+      "description": "Finds recent physical-AI developments and turns them into a sourced research inbox.",
+      "stack": "TypeScript, Next.js, Convex, Firecrawl",
+      "href": "https://github.com/mjkang-estrella/physical-ai-signal-desk"
+    },
+    {
+      "group": "Apps",
+      "title": "AgentCompany",
+      "description": "Multi-product repository of agent apps. Reader, at reader.mj-kang.com, is an AI reader with an MCP server.",
+      "stack": "JavaScript, Convex",
+      "href": "https://github.com/mjkang-estrella/AgentCompany",
+      "links": [
+        {
+          "label": "reader.mj-kang.com",
+          "href": "https://reader.mj-kang.com/"
+        }
+      ]
+    },
+    {
+      "group": "Apps",
+      "title": "Akashic Computer",
+      "description": "An open-weight model atlas.",
+      "stack": "TypeScript, Next.js, Convex",
+      "href": "https://github.com/mjkang-estrella/akashic-computer"
+    },
+    {
+      "group": "Apps",
+      "title": "Reflect",
+      "description": "An iOS AI journaling app for text or voice, with optional AI nudges and a daily summary.",
+      "stack": "Swift, SwiftUI, Supabase",
+      "href": "https://github.com/mjkang-estrella/reflect"
+    }
+  ],
   "timeline": [
     {
       "kind": "experience",
       "label": "role",
-      "from": "2026",
+      "dateLabel": "May-Aug\n2026",
       "organization": "Liner",
       "href": "https://liner.com/",
       "logo": "images/logos/liner.png",
-      "title": "Product Manager (API Growth, Monetization)",
-      "description": "Tripled landing-to-paid conversion and acquired 1,000 active API users. Helped build $400K in qualified ARR pipeline.",
-      "season": "Summer"
+      "title": "PM API Growth & Monetization (MBA intern, May-Aug 2026)",
+      "description": "3x landing-to-paid; first 1,000 active API users; 1,200 accounts researched with AI, $400K qualified ARR pipeline."
     },
     {
       "kind": "experience",
       "label": "role",
-      "from": "2023",
-      "to": "2025",
+      "dateLabel": "2023—2025",
       "organization": "Toss Bank",
       "href": "https://www.tossbank.com/",
       "logo": "images/logos/viva-republica.png",
       "title": "Product Manager (Social, Growth)",
-      "description": "Launched social banking products that reached 300K+ monthly active users in one month and increased new account growth."
+      "description": "Challenge Account 300K+ MAU, 70%+ week-1 retention; pricing redesign saving $4.3M a year; 2.1M+ new accounts; 100M+ link shares in 72h; +15% acquisition conversion."
     },
     {
       "kind": "experience",
       "label": "role",
-      "from": "2020",
-      "to": "2023",
+      "dateLabel": "2020—2023",
       "organization": "Match Group",
       "href": "https://www.matchgroup.com/",
       "logo": "images/logos/match-group.jpg",
       "logoFit": "cover",
       "title": "Product Manager (Live Streaming)",
-      "description": "Led Hakuna Live product development, adding 100K+ monthly active users and improving moderation accuracy and speed."
+      "description": "Hyperconnect (Hakuna Live): moderation accuracy +30%, review latency -50%."
     },
     {
       "kind": "education",
       "label": "credential",
-      "from": "2025",
-      "to": "2027",
+      "dateLabel": "May\n2027",
       "organization": "UC Berkeley Haas",
       "href": "https://haas.berkeley.edu/",
       "logo": "images/logos/uc-berkeley-seal.svg",
-      "title": "Master of Business Administration (MBA)",
-      "description": "Studying AI agents, automation, entrepreneurship, and ethics. Led 5+ vibe-coding workshops as AI Club Engineering VP; also PM Club Branding VP."
+      "title": "MBA",
+      "description": "Berkeley Haas MBA (May 2027)."
     },
     {
       "kind": "education",
       "label": "credential",
-      "from": "2016",
-      "to": "2022",
+      "dateLabel": "2016—2022",
       "organization": "KAIST",
       "href": "https://www.kaist.ac.kr/en/",
       "logo": "images/logos/kaist.svg",
-      "title": "B.S. Computer Science",
-      "description": "Studied computer science and business technology management, with a focus on systems and analytics."
+      "title": "BS CS & BTM",
+      "description": "CS degree (KAIST BS CS & BTM)."
     }
   ],
   "projects": [
@@ -124,7 +220,7 @@
         "pitch": "This home AI lab runs models that don't fit on a 48 GB laptop. Inference, services, and storage are on separate machines, so one model server can restart without stopping the rest. It also hosts proof agents and a web-search agent.",
         "problem": "A MacBook Pro with 48 GB of unified memory runs many useful models, but memory gets tight once checkpoints pass about 30B parameters. Larger models have to be cut down to the smallest quantization that fits.",
         "features": [
-          "At the time of writing, two NVIDIA DGX Sparks either split one large model across both GPUs or each run a separate model server, using CUDA and serving tools such as vLLM.",
+          "At the time of writing, DGX Sparks either split one large model across GPUs or each run a separate model server, using CUDA and serving tools such as vLLM.",
           "A ZimaBoard runs apps, databases, monitoring, and remote access, so the model servers can restart without taking the rest of the lab down.",
           "A NAS stores checkpoints and experiment files. The Sparks serve the models in use from local NVMe drives.",
           "The lab hosts long-running agent systems, including the Poincaré Lean proof system and a web-search agent.",
@@ -682,7 +778,7 @@
       "id": "jagyeokru",
       "collection": "playground",
       "title": "자격루 (Jagyeokru)",
-      "description": "An animated isometric model of King Sejong's 1434 self-striking water clock, built from the Veritable Records.",
+      "description": "An animated isometric model of King Sejong's self-striking water clock, built from the Veritable Records.",
       "href": "/jagyeokru/",
       "cta": "Open",
       "kind": "illustration",
