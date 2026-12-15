@@ -13,6 +13,16 @@ Use this skill when an agent needs a concise map of MJ Kang's public site.
 - Machine view: https://mj-kang.com/?view=machine
 - Site summary: https://mj-kang.com/llms.txt
 
+## Builder projects
+
+- search-bench: https://github.com/mjkang-estrella/search-bench
+- liner-claude-plugin: https://github.com/mjkang-estrella/liner-claude-plugin
+- n8n-nodes-liner: https://github.com/mjkang-estrella/n8n-nodes-liner
+- search-agent-hackathon (Relay): https://github.com/mjkang-estrella/search-agent-hackathon
+- company-researcher: https://github.com/mjkang-estrella/company-researcher
+- physical-ai-signal-desk: https://github.com/mjkang-estrella/physical-ai-signal-desk
+- Lean formalization, Left to Solve: https://lefttosolve.com/a/mjkang-estrella
+
 ## Selected Works
 
 - JobSwitch: https://jobswitch-sooty.vercel.app/

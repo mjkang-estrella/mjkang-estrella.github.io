@@ -1,61 +1,92 @@
 {
   "$comment": "Single source of truth for the Selected Works grid, the Playground list, the History timeline, and their machine-readable blocks in index.html. Run `npm run build` after editing.",
+  "lean": {
+    "label": "Left to Solve #18 of 500 as of Dec 15, 2026",
+    "href": "https://lefttosolve.com/a/mjkang-estrella"
+  },
+  "builderProjects": [
+    {
+      "title": "search-bench",
+      "description": "Liner API benchmark on FreshQA/SimpleQA",
+      "href": "https://github.com/mjkang-estrella/search-bench"
+    },
+    {
+      "title": "liner-claude-plugin",
+      "description": "Liner MCP server",
+      "href": "https://github.com/mjkang-estrella/liner-claude-plugin"
+    },
+    {
+      "title": "n8n-nodes-liner",
+      "description": "An n8n community node for Liner that lets you use Liner's Search, Quick Answer, AI Search, and Deep Research APIs in n8n workflows.",
+      "href": "https://github.com/mjkang-estrella/n8n-nodes-liner"
+    },
+    {
+      "title": "search-agent-hackathon",
+      "description": "Relay introduces people through their agents, MCP server",
+      "href": "https://github.com/mjkang-estrella/search-agent-hackathon"
+    },
+    {
+      "title": "company-researcher",
+      "description": "A small Next.js app for generating company research briefs for job outreach, using the Exa search API.",
+      "href": "https://github.com/mjkang-estrella/company-researcher"
+    },
+    {
+      "title": "physical-ai-signal-desk",
+      "description": "Physical AI Signal Desk finds recent physical-AI developments and turns them into a sourced research inbox.",
+      "href": "https://github.com/mjkang-estrella/physical-ai-signal-desk"
+    }
+  ],
   "timeline": [
     {
       "kind": "experience",
       "label": "role",
-      "from": "2026",
+      "dateLabel": "May-Aug\n2026",
       "organization": "Liner",
       "href": "https://liner.com/",
       "logo": "images/logos/liner.png",
-      "title": "Product Manager (API Growth, Monetization)",
-      "description": "Tripled landing-to-paid conversion and acquired 1,000 active API users. Helped build $400K in qualified ARR pipeline.",
-      "season": "Summer"
+      "title": "PM API Growth & Monetization (MBA intern, May-Aug 2026)",
+      "description": "3x landing-to-paid; first 1,000 active API users; 1,200 accounts researched with AI, $400K qualified ARR pipeline."
     },
     {
       "kind": "experience",
       "label": "role",
-      "from": "2023",
-      "to": "2025",
+      "dateLabel": "",
       "organization": "Toss Bank",
       "href": "https://www.tossbank.com/",
       "logo": "images/logos/viva-republica.png",
       "title": "Product Manager (Social, Growth)",
-      "description": "Launched social banking products that reached 300K+ monthly active users in one month and increased new account growth."
+      "description": "Challenge Account 300K+ MAU, 70%+ week-1 retention; pricing redesign saving $4.3M a year; 2.1M+ new accounts; 100M+ link shares in 72h; +15% acquisition conversion."
     },
     {
       "kind": "experience",
       "label": "role",
-      "from": "2020",
-      "to": "2023",
+      "dateLabel": "",
       "organization": "Match Group",
       "href": "https://www.matchgroup.com/",
       "logo": "images/logos/match-group.jpg",
       "logoFit": "cover",
       "title": "Product Manager (Live Streaming)",
-      "description": "Led Hakuna Live product development, adding 100K+ monthly active users and improving moderation accuracy and speed."
+      "description": "Hyperconnect (Hakuna Live): moderation accuracy +30%, review latency -50%."
     },
     {
       "kind": "education",
       "label": "credential",
-      "from": "2025",
-      "to": "2027",
+      "dateLabel": "May\n2027",
       "organization": "UC Berkeley Haas",
       "href": "https://haas.berkeley.edu/",
       "logo": "images/logos/uc-berkeley-seal.svg",
-      "title": "Master of Business Administration (MBA)",
-      "description": "Studying AI agents, automation, entrepreneurship, and ethics. Led 5+ vibe-coding workshops as AI Club Engineering VP; also PM Club Branding VP."
+      "title": "MBA",
+      "description": "Berkeley Haas MBA (May 2027)."
     },
     {
       "kind": "education",
       "label": "credential",
-      "from": "2016",
-      "to": "2022",
+      "dateLabel": "",
       "organization": "KAIST",
       "href": "https://www.kaist.ac.kr/en/",
       "logo": "images/logos/kaist.svg",
-      "title": "B.S. Computer Science",
-      "description": "Studied computer science and business technology management, with a focus on systems and analytics."
+      "title": "BS CS & BTM",
+      "description": "CS degree (KAIST BS CS & BTM)."
     }
   ],
   "projects": [
@@ -682,7 +713,7 @@
       "id": "jagyeokru",
       "collection": "playground",
       "title": "자격루 (Jagyeokru)",
-      "description": "An animated isometric model of King Sejong's 1434 self-striking water clock, built from the Veritable Records.",
+      "description": "An animated isometric model of King Sejong's self-striking water clock, built from the Veritable Records.",
       "href": "/jagyeokru/",
       "cta": "Open",
       "kind": "illustration",

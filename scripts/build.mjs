@@ -211,6 +211,17 @@ const validatePortfolio = (data) => {
         }
     });
 
+    const builderProjects = Array.isArray(data.builderProjects) ? data.builderProjects : [];
+    builderProjects.forEach((project, index) => {
+        if (!isText(project?.title) || !isText(project?.description) || !isSafeHref(project?.href)) {
+            errors.push(`builderProjects[${index}] needs a title, description, and https:// or / href`);
+        }
+    });
+
+    if (!isText(data.lean?.label) || !isSafeHref(data.lean?.href)) {
+        errors.push("lean needs a label and an https:// or / href");
+    }
+
     if (errors.length) {
         console.error(`data/portfolio.json has ${errors.length} problem(s):`);
         errors.forEach((error) => console.error(`  - ${error}`));
@@ -546,9 +557,15 @@ const renderProjectDetail = (project) => {
 };
 
 const dateSeparator = "—";
-const timelineDate = (item) => item.season
-    ? `${item.from} ${item.season}`
-    : `${item.from}${dateSeparator}${item.to}`;
+const hasDateLabel = (item) => typeof item.dateLabel === "string";
+const timelineDate = (item) => hasDateLabel(item)
+    ? item.dateLabel.replace(/\n/g, " ").trim()
+    : item.season
+      ? `${item.from} ${item.season}`
+      : `${item.from}${dateSeparator}${item.to}`;
+const timelineDateHtml = (item) => hasDateLabel(item)
+    ? escapeHtml(item.dateLabel).replace(/\n/g, "<br />")
+    : `${escapeHtml(item.from)}${item.season ? " " : dateSeparator}<br />${escapeHtml(item.season || item.to)}`;
 
 const renderTimelineItem = (item) => {
     const logoClass =
@@ -564,7 +581,7 @@ const renderTimelineItem = (item) => {
         `    data-machine-kind="${escapeHtml(item.kind)}"`,
         `    data-machine-label="${escapeHtml(item.label)}"`,
         `>`,
-        `    <div class="timeline-date">${escapeHtml(item.from)}${item.season ? " " : dateSeparator}<br />${escapeHtml(item.season || item.to)}</div>`,
+        `    <div class="timeline-date">${timelineDateHtml(item)}</div>`,
         `    <div>`,
         `        <a`,
         `            class="company-link"`,
@@ -594,11 +611,49 @@ const markdownLink = (label, href) => `[${label}](${absoluteUrl(href)})`;
 
 const paragraph = (text) => `<p>${escapeHtml(text)}</p>`;
 
-const machineTimelineLine = (item) =>
-    `- ${timelineDate(item)} · ${markdownLink(
+const machineTimelineLine = (item) => {
+    const date = timelineDate(item);
+    const dated = date ? `${date} · ` : "";
+    return `- ${dated}${markdownLink(
         item.organization,
         item.href
     )} · ${item.title} · ${item.description}`;
+};
+
+const renderBuilderProject = (project) =>
+    lines(
+        5,
+        `<li data-reveal="line">`,
+        `    <a href="${escapeHtml(project.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.title)}</a>`,
+        `    <p class="body-text">${escapeHtml(project.description)}</p>`,
+        `</li>`
+    );
+
+const renderMachineBuilderProjects = (projects) =>
+    lines(
+        4,
+        `<h2>## Projects</h2>`,
+        projects.map((project) =>
+            paragraph(
+                `- ${markdownLink(project.title, project.href)} · ${project.description}`
+            )
+        )
+    );
+
+const renderLean = (lean) =>
+    lines(
+        5,
+        `<p class="body-text" data-reveal="hero-soft">MJ is a main contributor; <a href="${escapeHtml(lean.href)}">${escapeHtml(lean.label)}</a>.</p>`
+    );
+
+const renderMachineLean = (lean) =>
+    lines(
+        4,
+        `<h2>## Lean formalization</h2>`,
+        paragraph(
+            `MJ is a main contributor; ${markdownLink(lean.label, lean.href)}.`
+        )
+    );
 
 const renderMachineHistory = (timeline) =>
     lines(
@@ -645,6 +700,10 @@ const renderRegions = (data) => {
             .map(renderProjectDetail)
             .join("\n"),
         "machine:history": renderMachineHistory(data.timeline),
+        "machine:lean": renderMachineLean(data.lean),
+        "machine:builder-projects": renderMachineBuilderProjects(data.builderProjects),
+        lean: renderLean(data.lean),
+        "builder-projects": data.builderProjects.map(renderBuilderProject).join("\n"),
         "machine:works": renderMachineWorks("Selected Works", works),
         "machine:playground": renderMachineWorks("Playground", playground),
     };

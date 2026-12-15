@@ -278,13 +278,48 @@
 
     const getProfileFacts = () => {
         const subtitle = textOf(document, ".profile-subtitle");
+
+        if (!subtitle.includes("Based in")) {
+            return {
+                role: subtitle || "Product Manager",
+                location: "",
+            };
+        }
+
         const [role, location] = subtitle.split(/\s*Based in\s*/);
 
         return {
             role: role ? role.trim() : "Product Manager",
-            location: location ? location.trim() : "Bay Area",
+            location: location ? location.trim() : "",
         };
     };
+
+    const getLeanMarkdown = () => {
+        const paragraph = document.querySelector('[data-human-block="lean"] p');
+        const link = paragraph?.querySelector("a");
+
+        if (!paragraph || !link) {
+            return "";
+        }
+
+        const label = link.textContent.trim().replace(/\s+/g, " ");
+        return textWithLineBreaks(paragraph).replace(
+            label,
+            markdownLink(label, link.getAttribute("href") || "")
+        );
+    };
+
+    const getBuilderProjectLines = () =>
+        Array.from(document.querySelectorAll(".builder-project-list li")).map(
+            (item) => {
+                const link = item.querySelector("a");
+                const description = textOf(item, "p");
+                return `- ${markdownLink(
+                    link.textContent.trim(),
+                    link.getAttribute("href") || ""
+                )} · ${description}`;
+            }
+        );
 
     const renderMachineNav = (socialLinks, emailMarkdownLink) => {
         replaceMachineBlock("nav", [
@@ -378,9 +413,19 @@
             "## Profile",
             "",
             `- Role: ${profileFacts.role}`,
-            `- Location: ${profileFacts.location}`,
-            "- Focus: fintech, live streaming, logistics, agentic AI, product systems",
+            ...(profileFacts.location
+                ? [`- Location: ${profileFacts.location}`]
+                : []),
+            "- Focus: PM, LLM agents, search APIs, and MCP",
             `- Contact: ${getContactEmail()}`,
+            "",
+            "## Lean formalization",
+            "",
+            getLeanMarkdown(),
+            "",
+            "## Projects",
+            "",
+            ...getBuilderProjectLines(),
             "",
         ];
 
