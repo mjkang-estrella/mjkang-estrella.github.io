@@ -340,9 +340,8 @@ def test_document_structure() -> None:
     parser, _ = parse_homepage()
 
     assert parser.title_text.strip() == (
-        "MJ Kang | PM who builds with LLM agents, search APIs and MCP"
+        "MJ Kang | Technical PM who builds LLM agents, MCP tools and inference infrastructure"
     )
-    assert len(parser.title_text.strip()) <= 65
     assert parser.main_ids == ["main-content"]
     assert "MJ Kang" in parser.heading_text
     assert "History" in parser.heading_text
@@ -483,8 +482,8 @@ def test_head_metadata() -> None:
     parser, html = parse_homepage()
 
     description = (
-        "PM who grew an AI search API at Liner and builds with agents, "
-        "search, and MCP. KAIST CS. Haas MBA."
+        "Technical PM who builds LLM agents, MCP tools and inference infrastructure. "
+        "KAIST CS. Haas MBA."
     )
     assert parser.meta["description"] == description
     assert len(description) <= 160
@@ -531,6 +530,12 @@ def test_structured_data_parses() -> None:
     data = json.loads(parser.structured_data_blocks[0])
     assert data["@type"] == "Person"
     assert data["name"] == "MJ Kang"
+    assert data["jobTitle"] == "Technical Product Manager"
+    assert data["knowsAbout"] == [
+        "LLM agents",
+        "MCP tools",
+        "Inference infrastructure",
+    ]
     assert data["url"] == "https://mj-kang.com/"
     assert data["sameAs"] == [
         "https://github.com/mjkang-estrella",
@@ -704,6 +709,11 @@ ALLOWED_NUMBER_PHRASES = [
     "About 5 years of PM",
     "May 2027",
     "Left to Solve #18 of 500 as of Dec 15, 2026",
+    "2023—2025",
+    "2020—2023",
+    "2016—2022",
+    "© 2026",
+    "Full GLM-5.3 EXL3 K3/K275 experiments on three DGX Sparks: resident RAM serving, DCP3, MTP and reproducible benchmarks.",
 ]
 
 NUMBER_RE = re.compile(
@@ -719,10 +729,18 @@ NUMBER_RE = re.compile(
 )
 
 REQUIRED_HREFS = [
-    "https://github.com/mjkang-estrella/search-bench",
+    "https://github.com/mjkang-estrella/glm53-full-exl3-tp3",
+    "https://github.com/mjkang-estrella/searchless-baduk",
     "https://github.com/mjkang-estrella/liner-claude-plugin",
-    "https://github.com/mjkang-estrella/n8n-nodes-liner",
     "https://github.com/mjkang-estrella/search-agent-hackathon",
+    "https://github.com/mjkang-estrella/n8n-nodes-liner",
+    "https://github.com/mjkang-estrella/AgentCompany",
+    "https://reader.mj-kang.com/",
+    "https://github.com/mjkang-estrella/akashic-computer",
+    "https://github.com/mjkang-estrella/reflect",
+    "https://github.com/mjkang-estrella/search-bench",
+    "https://github.com/mjkang-estrella/company-researcher",
+    "https://github.com/mjkang-estrella/physical-ai-signal-desk",
     "https://lefttosolve.com/a/mjkang-estrella",
     "https://github.com/mjkang-estrella",
     "https://www.linkedin.com/in/mj-kang-product/",

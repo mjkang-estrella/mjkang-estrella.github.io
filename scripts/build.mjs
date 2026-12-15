@@ -213,8 +213,23 @@ const validatePortfolio = (data) => {
 
     const builderProjects = Array.isArray(data.builderProjects) ? data.builderProjects : [];
     builderProjects.forEach((project, index) => {
-        if (!isText(project?.title) || !isText(project?.description) || !isSafeHref(project?.href)) {
-            errors.push(`builderProjects[${index}] needs a title, description, and https:// or / href`);
+        const where = `builderProjects[${index}]`;
+        if (!isText(project?.group) || !isText(project?.title) || !isText(project?.description) || !isText(project?.stack)) {
+            errors.push(`${where} needs a group, title, description, and stack`);
+        }
+        if (project?.href !== undefined && !isSafeHref(project.href)) {
+            errors.push(`${where} href must start with https:// or /`);
+        }
+        if (project?.links !== undefined) {
+            if (!Array.isArray(project.links)) {
+                errors.push(`${where} links must be a list`);
+            } else {
+                project.links.forEach((link, linkIndex) => {
+                    if (!isText(link?.label) || !isSafeHref(link?.href)) {
+                        errors.push(`${where} links[${linkIndex}] needs a label and an https:// or / href`);
+                    }
+                });
+            }
         }
     });
 
@@ -620,24 +635,67 @@ const machineTimelineLine = (item) => {
     )} · ${item.title} · ${item.description}`;
 };
 
+const builderProjectTitle = (project) => project.href
+    ? `<a href="${escapeHtml(project.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.title)}</a>`
+    : `<p class="builder-project-name">${escapeHtml(project.title)}</p>`;
+
+const builderProjectExtras = (project) => (project.links || []).map((link) =>
+    `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`
+);
+
 const renderBuilderProject = (project) =>
     lines(
-        5,
+        7,
         `<li data-reveal="line">`,
-        `    <a href="${escapeHtml(project.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.title)}</a>`,
+        `    ${builderProjectTitle(project)}`,
+        ...builderProjectExtras(project).map((link) => `    ${link}`),
         `    <p class="body-text">${escapeHtml(project.description)}</p>`,
+        `    <p class="builder-project-stack">${escapeHtml(project.stack)}</p>`,
         `</li>`
     );
+
+const builderGroups = (projects) => {
+    const order = [];
+    const grouped = new Map();
+    for (const project of projects) {
+        if (!grouped.has(project.group)) {
+            grouped.set(project.group, []);
+            order.push(project.group);
+        }
+        grouped.get(project.group).push(project);
+    }
+    return order.map((group) => [group, grouped.get(group)]);
+};
+
+const renderBuilderProjects = (projects) =>
+    builderGroups(projects).map(([group, items]) => [
+        `${indent(5)}<section class="builder-group">`,
+        `${indent(5)}    <h3 class="meta-label">${escapeHtml(group)}</h3>`,
+        `${indent(5)}    <ul class="builder-project-list">`,
+        items.map(renderBuilderProject).join("\n"),
+        `${indent(5)}    </ul>`,
+        `${indent(5)}</section>`,
+    ].join("\n")).join("\n");
+
+const machineBuilderLine = (project) => {
+    const title = project.href
+        ? markdownLink(project.title, project.href)
+        : project.title;
+    const extras = (project.links || [])
+        .map((link) => markdownLink(link.label, link.href))
+        .join(" ");
+    const extra = extras ? ` · ${extras}` : "";
+    return `- ${title}${extra} · ${project.description} · ${project.stack}`;
+};
 
 const renderMachineBuilderProjects = (projects) =>
     lines(
         4,
         `<h2>## Projects</h2>`,
-        projects.map((project) =>
-            paragraph(
-                `- ${markdownLink(project.title, project.href)} · ${project.description}`
-            )
-        )
+        builderGroups(projects).flatMap(([group, items]) => [
+            `<h3>### ${group}</h3>`,
+            ...items.map((project) => paragraph(machineBuilderLine(project))),
+        ])
     );
 
 const renderLean = (lean) =>
@@ -703,7 +761,7 @@ const renderRegions = (data) => {
         "machine:lean": renderMachineLean(data.lean),
         "machine:builder-projects": renderMachineBuilderProjects(data.builderProjects),
         lean: renderLean(data.lean),
-        "builder-projects": data.builderProjects.map(renderBuilderProject).join("\n"),
+        "builder-projects": renderBuilderProjects(data.builderProjects),
         "machine:works": renderMachineWorks("Selected Works", works),
         "machine:playground": renderMachineWorks("Playground", playground),
     };

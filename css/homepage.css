@@ -797,6 +797,24 @@ html.has-motion [data-reveal].is-visible {
     margin: 0.35rem 0 0;
 }
 
+.builder-group + .builder-group {
+    margin-top: 1.75rem;
+}
+
+.builder-project-name {
+    font-weight: 700;
+    margin: 0;
+}
+
+.builder-project-stack {
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+}
+
+.builder-project-list a + a {
+    margin-left: 0.9rem;
+}
+
 .display-text {
     font-size: 5rem;
     line-height: 0.9;

@@ -310,16 +310,21 @@
     };
 
     const getBuilderProjectLines = () =>
-        Array.from(document.querySelectorAll(".builder-project-list li")).map(
-            (item) => {
-                const link = item.querySelector("a");
-                const description = textOf(item, "p");
-                return `- ${markdownLink(
-                    link.textContent.trim(),
-                    link.getAttribute("href") || ""
-                )} · ${description}`;
-            }
-        );
+        Array.from(document.querySelectorAll(".builder-group")).flatMap((group) => {
+            const heading = textOf(group, "h3");
+            const items = Array.from(group.querySelectorAll("li")).map((item) => {
+                const links = Array.from(item.querySelectorAll("a")).map((link) =>
+                    markdownLink(link.textContent.trim(), link.getAttribute("href") || "")
+                );
+                const name = textOf(item, ".builder-project-name");
+                const title = links.shift() || name;
+                const description = textOf(item, ".body-text");
+                const stack = textOf(item, ".builder-project-stack");
+                const extra = links.length ? ` · ${links.join(" ")}` : "";
+                return `- ${title}${extra} · ${description} · ${stack}`;
+            });
+            return [`### ${heading}`, ...items];
+        });
 
     const renderMachineNav = (socialLinks, emailMarkdownLink) => {
         replaceMachineBlock("nav", [
@@ -416,7 +421,7 @@
             ...(profileFacts.location
                 ? [`- Location: ${profileFacts.location}`]
                 : []),
-            "- Focus: PM, LLM agents, search APIs, and MCP",
+            "- Focus: LLM agents, MCP tools, and inference infrastructure",
             `- Contact: ${getContactEmail()}`,
             "",
             "## Lean formalization",

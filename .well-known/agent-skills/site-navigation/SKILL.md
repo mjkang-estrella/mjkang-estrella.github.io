@@ -15,10 +15,17 @@ Use this skill when an agent needs a concise map of MJ Kang's public site.
 
 ## Builder projects
 
-- search-bench: https://github.com/mjkang-estrella/search-bench
+- Homelab: two NVIDIA DGX Sparks for inference-engineering experiments
+- glm53-full-exl3-tp3: https://github.com/mjkang-estrella/glm53-full-exl3-tp3
+- searchless-baduk: https://github.com/mjkang-estrella/searchless-baduk
 - liner-claude-plugin: https://github.com/mjkang-estrella/liner-claude-plugin
-- n8n-nodes-liner: https://github.com/mjkang-estrella/n8n-nodes-liner
 - search-agent-hackathon (Relay): https://github.com/mjkang-estrella/search-agent-hackathon
+- n8n-nodes-liner: https://github.com/mjkang-estrella/n8n-nodes-liner
+- AgentCompany: https://github.com/mjkang-estrella/AgentCompany
+- Reader: https://reader.mj-kang.com/
+- Akashic Computer: https://github.com/mjkang-estrella/akashic-computer
+- Reflect: https://github.com/mjkang-estrella/reflect
+- search-bench: https://github.com/mjkang-estrella/search-bench
 - company-researcher: https://github.com/mjkang-estrella/company-researcher
 - physical-ai-signal-desk: https://github.com/mjkang-estrella/physical-ai-signal-desk
 - Lean formalization, Left to Solve: https://lefttosolve.com/a/mjkang-estrella
