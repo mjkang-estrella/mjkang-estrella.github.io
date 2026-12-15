@@ -42,7 +42,13 @@ VOID_ELEMENTS = {
     "wbr",
 }
 
-SOCIAL_HOSTS = {"www.linkedin.com", "x.com", "github.com", "blog.mj-kang.com"}
+SOCIAL_HOSTS = {
+    "www.linkedin.com",
+    "x.com",
+    "github.com",
+    "blog.mj-kang.com",
+    "huggingface.co",
+}
 FRAME_BLOCKED_HOSTS = {"github.com", "testflight.apple.com", "apps.apple.com"}
 
 
@@ -455,7 +461,7 @@ def test_view_toggle_initial_accessibility_state() -> None:
 def test_footer_social_links() -> None:
     parser, _ = parse_homepage()
 
-    assert len(parser.social_hosts) == 4
+    assert len(parser.social_hosts) == 5
     assert set(parser.social_hosts) == SOCIAL_HOSTS
 
 
@@ -541,6 +547,7 @@ def test_structured_data_parses() -> None:
         "https://github.com/mjkang-estrella",
         "https://www.linkedin.com/in/mj-kang-product/",
         "https://blog.mj-kang.com/",
+        "https://huggingface.co/mj-kang",
         "https://lefttosolve.com/a/mjkang-estrella",
     ]
 
@@ -713,7 +720,6 @@ ALLOWED_NUMBER_PHRASES = [
     "2020—2023",
     "2016—2022",
     "© 2026",
-    "Full GLM-5.3 EXL3 K3/K275 experiments on three DGX Sparks: resident RAM serving, DCP3, MTP and reproducible benchmarks.",
 ]
 
 NUMBER_RE = re.compile(
@@ -730,6 +736,7 @@ NUMBER_RE = re.compile(
 
 REQUIRED_HREFS = [
     "https://github.com/mjkang-estrella/glm53-full-exl3-tp3",
+    "https://huggingface.co/mj-kang",
     "https://github.com/mjkang-estrella/searchless-baduk",
     "https://github.com/mjkang-estrella/liner-claude-plugin",
     "https://github.com/mjkang-estrella/search-agent-hackathon",

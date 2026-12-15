@@ -8,20 +8,26 @@
     {
       "group": "Inference & infra",
       "title": "Homelab",
-      "description": "Two NVIDIA DGX Sparks in a homelab for inference-engineering experiments.",
+      "description": "DGX Spark homelab for inference-engineering experiments.",
       "stack": "NVIDIA DGX Spark"
     },
     {
       "group": "Inference & infra",
       "title": "glm53-full-exl3-tp3",
-      "description": "Full GLM-5.3 EXL3 K3/K275 experiments on three DGX Sparks: resident RAM serving, DCP3, MTP and reproducible benchmarks.",
+      "description": "EXL3 tensor-parallel inference across three DGX Sparks.",
       "stack": "Python, EXL3",
-      "href": "https://github.com/mjkang-estrella/glm53-full-exl3-tp3"
+      "href": "https://github.com/mjkang-estrella/glm53-full-exl3-tp3",
+      "links": [
+        {
+          "label": "Hugging Face",
+          "href": "https://huggingface.co/mj-kang"
+        }
+      ]
     },
     {
       "group": "Inference & infra",
       "title": "searchless-baduk",
-      "description": "A transformer that plays Go with one network evaluation per move and no tree search, trained on one NVIDIA GB10 (DGX Spark).",
+      "description": "A transformer that plays Go with one network evaluation per move and no tree search, trained on an NVIDIA GB10 (DGX Spark).",
       "stack": "Python, PyTorch, KataGo",
       "href": "https://github.com/mjkang-estrella/searchless-baduk"
     },
@@ -214,7 +220,7 @@
         "pitch": "This home AI lab runs models that don't fit on a 48 GB laptop. Inference, services, and storage are on separate machines, so one model server can restart without stopping the rest. It also hosts proof agents and a web-search agent.",
         "problem": "A MacBook Pro with 48 GB of unified memory runs many useful models, but memory gets tight once checkpoints pass about 30B parameters. Larger models have to be cut down to the smallest quantization that fits.",
         "features": [
-          "At the time of writing, two NVIDIA DGX Sparks either split one large model across both GPUs or each run a separate model server, using CUDA and serving tools such as vLLM.",
+          "At the time of writing, DGX Sparks either split one large model across GPUs or each run a separate model server, using CUDA and serving tools such as vLLM.",
           "A ZimaBoard runs apps, databases, monitoring, and remote access, so the model servers can restart without taking the rest of the lab down.",
           "A NAS stores checkpoints and experiment files. The Sparks serve the models in use from local NVMe drives.",
           "The lab hosts long-running agent systems, including the Poincaré Lean proof system and a web-search agent.",

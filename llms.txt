@@ -18,9 +18,9 @@ MJ is a main contributor; [Left to Solve #18 of 500 as of Dec 15, 2026](https://
 
 ### Inference & infra
 
-- Homelab: Two NVIDIA DGX Sparks in a homelab for inference-engineering experiments. NVIDIA DGX Spark.
-- [glm53-full-exl3-tp3](https://github.com/mjkang-estrella/glm53-full-exl3-tp3): Full GLM-5.3 EXL3 K3/K275 experiments on three DGX Sparks: resident RAM serving, DCP3, MTP and reproducible benchmarks. Python, EXL3.
-- [searchless-baduk](https://github.com/mjkang-estrella/searchless-baduk): A transformer that plays Go with one network evaluation per move and no tree search, trained on one NVIDIA GB10 (DGX Spark). Python, PyTorch, KataGo.
+- Homelab: DGX Spark homelab for inference-engineering experiments. NVIDIA DGX Spark.
+- [glm53-full-exl3-tp3](https://github.com/mjkang-estrella/glm53-full-exl3-tp3): EXL3 tensor-parallel inference across three DGX Sparks. Python, EXL3. [Hugging Face](https://huggingface.co/mj-kang).
+- [searchless-baduk](https://github.com/mjkang-estrella/searchless-baduk): A transformer that plays Go with one network evaluation per move and no tree search, trained on an NVIDIA GB10 (DGX Spark). Python, PyTorch, KataGo.
 
 ### Agents & MCP
 
@@ -79,6 +79,7 @@ Single-page simulations, games and calculators hosted on this site, listed separ
 - [Blog](https://blog.mj-kang.com/)
 - [LinkedIn](https://www.linkedin.com/in/mj-kang-product/)
 - [GitHub](https://github.com/mjkang-estrella)
+- [Hugging Face](https://huggingface.co/mj-kang)
 - [X](https://x.com/mj_kang)
 - [Left to Solve](https://lefttosolve.com/a/mjkang-estrella)
 

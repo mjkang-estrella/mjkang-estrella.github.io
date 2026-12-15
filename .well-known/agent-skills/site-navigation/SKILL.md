@@ -15,8 +15,9 @@ Use this skill when an agent needs a concise map of MJ Kang's public site.
 
 ## Builder projects
 
-- Homelab: two NVIDIA DGX Sparks for inference-engineering experiments
+- Homelab: DGX Spark homelab for inference-engineering experiments
 - glm53-full-exl3-tp3: https://github.com/mjkang-estrella/glm53-full-exl3-tp3
+- Hugging Face: https://huggingface.co/mj-kang
 - searchless-baduk: https://github.com/mjkang-estrella/searchless-baduk
 - liner-claude-plugin: https://github.com/mjkang-estrella/liner-claude-plugin
 - search-agent-hackathon (Relay): https://github.com/mjkang-estrella/search-agent-hackathon
@@ -62,6 +63,7 @@ Single-page simulations, games and calculators hosted on this site.
 - Blog: https://blog.mj-kang.com/
 - LinkedIn: https://www.linkedin.com/in/mj-kang-product/
 - GitHub: https://github.com/mjkang-estrella
+- Hugging Face: https://huggingface.co/mj-kang
 - X: https://x.com/mj_kang
 
 ## Contact
